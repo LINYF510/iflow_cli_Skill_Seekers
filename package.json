@@ -1,0 +1,56 @@
+{
+  "name": "skill-seekers-iflow",
+  "version": "2.1.1",
+  "description": "Skill Seekers iFlow 工作流 - 自动将文档、GitHub 仓库和 PDF 转换为 Claude AI 技能包",
+  "type": "module",
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "node lib/build.js",
+    "package": "node lib/package.js",
+    "test": "npm run build && node scripts/test_workflow.js",
+    "deploy": "node scripts/deploy.js"
+  },
+  "keywords": [
+    "iflow",
+    "workflow",
+    "claude",
+    "ai",
+    "skill-seekers",
+    "documentation",
+    "scraping"
+  ],
+  "author": "Yusuf Karaaslan (iFlow adaptation)",
+  "license": "MIT",
+  "iflow": {
+    "workflow": {
+      "name": "skill-seekers",
+      "version": "2.1.1",
+      "type": "professional",
+      "namespace": "skill-seekers",
+      "isolation": true,
+      "workspace": "./skill-seekers-workspace"
+    },
+    "core": {
+      "agents": "core/agents/skill-seekers/",
+      "commands": "core/commands/skill-seekers/",
+      "scripts": "core/scripts/skill-seekers/",
+      "templates": "core/templates/"
+    },
+    "runtime": {
+      "agents": ".iflow/agents/skill-seekers/",
+      "commands": ".iflow/commands/skill-seekers/",
+      "scripts": ".iflow/scripts/skill-seekers/",
+      "templates": ".iflow/templates/"
+    }
+  },
+  "dependencies": {
+    "fs-extra": "^11.2.0",
+    "archiver": "^7.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
