@@ -8,20 +8,22 @@ Usage:
     skill-seekers <command> [options]
 
 Commands:
-    scrape      Scrape documentation website
-    github      Scrape GitHub repository
-    pdf         Extract from PDF file
-    unified     Multi-source scraping (docs + GitHub + PDF)
-    enhance     AI-powered enhancement (local, no API key)
-    package     Package skill into .zip file
-    upload      Upload skill to Claude
-    estimate    Estimate page count before scraping
+    scrape        Scrape documentation website
+    github        Scrape GitHub repository
+    pdf           Extract from PDF file
+    unified       Multi-source scraping (docs + GitHub + PDF)
+    enhance       AI-powered enhancement (local, no API key)
+    package       Package skill into .zip file
+    upload        Upload skill to Claude
+    estimate      Estimate page count before scraping
+    install-agent Install skill to AI agent directories
 
 Examples:
     skill-seekers scrape --config configs/react.json
     skill-seekers github --repo microsoft/TypeScript
     skill-seekers unified --config configs/react_unified.json
     skill-seekers package output/react/
+    skill-seekers install-agent output/react/ --agent cursor
 """
 
 import sys
@@ -60,7 +62,7 @@ For more information: https://github.com/yusufkaraaslan/Skill_Seekers
     parser.add_argument(
         "--version",
         action="version",
-        version="%(prog)s 2.1.1"
+        version="%(prog)s 2.5.1"
     )
 
     subparsers = parser.add_subparsers(
@@ -97,6 +99,9 @@ For more information: https://github.com/yusufkaraaslan/Skill_Seekers
     github_parser.add_argument("--repo", help="GitHub repo (owner/repo)")
     github_parser.add_argument("--name", help="Skill name")
     github_parser.add_argument("--description", help="Skill description")
+    github_parser.add_argument("--enhance", action="store_true", help="AI enhancement (API)")
+    github_parser.add_argument("--enhance-local", action="store_true", help="AI enhancement (local)")
+    github_parser.add_argument("--api-key", type=str, help="Anthropic API key for --enhance")
 
     # === pdf subcommand ===
     pdf_parser = subparsers.add_parser(
@@ -156,6 +161,64 @@ For more information: https://github.com/yusufkaraaslan/Skill_Seekers
     estimate_parser.add_argument("config", help="Config JSON file")
     estimate_parser.add_argument("--max-discovery", type=int, help="Max pages to discover")
 
+    # === install-agent subcommand ===
+    install_agent_parser = subparsers.add_parser(
+        "install-agent",
+        help="Install skill to AI agent directories",
+        description="Copy skill to agent-specific installation directories"
+    )
+    install_agent_parser.add_argument(
+        "skill_directory",
+        help="Skill directory path (e.g., output/react/)"
+    )
+    install_agent_parser.add_argument(
+        "--agent",
+        required=True,
+        help="Agent name (claude, cursor, vscode, amp, goose, opencode, all)"
+    )
+    install_agent_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite existing installation without asking"
+    )
+    install_agent_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview installation without making changes"
+    )
+
+    # === install subcommand ===
+    install_parser = subparsers.add_parser(
+        "install",
+        help="Complete workflow: fetch → scrape → enhance → package → upload",
+        description="One-command skill installation (AI enhancement MANDATORY)"
+    )
+    install_parser.add_argument(
+        "--config",
+        required=True,
+        help="Config name (e.g., 'react') or path (e.g., 'configs/custom.json')"
+    )
+    install_parser.add_argument(
+        "--destination",
+        default="output",
+        help="Output directory (default: output/)"
+    )
+    install_parser.add_argument(
+        "--no-upload",
+        action="store_true",
+        help="Skip automatic upload to Claude"
+    )
+    install_parser.add_argument(
+        "--unlimited",
+        action="store_true",
+        help="Remove page limits during scraping"
+    )
+    install_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview workflow without executing"
+    )
+
     return parser
 
 
@@ -214,6 +277,12 @@ def main(argv: Optional[List[str]] = None) -> int:
                 sys.argv.extend(["--name", args.name])
             if args.description:
                 sys.argv.extend(["--description", args.description])
+            if args.enhance:
+                sys.argv.append("--enhance")
+            if args.enhance_local:
+                sys.argv.append("--enhance-local")
+            if args.api_key:
+                sys.argv.extend(["--api-key", args.api_key])
             return github_main() or 0
 
         elif args.command == "pdf":
@@ -267,6 +336,30 @@ def main(argv: Optional[List[str]] = None) -> int:
             if args.max_discovery:
                 sys.argv.extend(["--max-discovery", str(args.max_discovery)])
             return estimate_main() or 0
+
+        elif args.command == "install-agent":
+            from skill_seekers.cli.install_agent import main as install_agent_main
+            sys.argv = ["install_agent.py", args.skill_directory, "--agent", args.agent]
+            if args.force:
+                sys.argv.append("--force")
+            if args.dry_run:
+                sys.argv.append("--dry-run")
+            return install_agent_main() or 0
+
+        elif args.command == "install":
+            from skill_seekers.cli.install_skill import main as install_main
+            sys.argv = ["install_skill.py"]
+            if args.config:
+                sys.argv.extend(["--config", args.config])
+            if args.destination:
+                sys.argv.extend(["--destination", args.destination])
+            if args.no_upload:
+                sys.argv.append("--no-upload")
+            if args.unlimited:
+                sys.argv.append("--unlimited")
+            if args.dry_run:
+                sys.argv.append("--dry-run")
+            return install_main() or 0
 
         else:
             print(f"Error: Unknown command '{args.command}'", file=sys.stderr)

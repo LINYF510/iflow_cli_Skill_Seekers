@@ -1,0 +1,231 @@
+{
+  "url": "https://mermaid.js.org/syntax/zenuml.html",
+  "title": "ZenUML ​",
+  "content": "A Sequence diagram is an interaction diagram that shows how processes operate with one another and in what order.\n\nMermaid can render sequence diagrams with ZenUML. Note that ZenUML uses a different syntax than the original Sequence Diagram in mermaid.\n\nThe participants can be defined implicitly as in the first example on this page. The participants or actors are rendered in order of appearance in the diagram source text. Sometimes you might want to show the participants in a different order than how they appear in the first message. It is possible to specify the actor's order of appearance by doing the following:\n\nIf you specifically want to use symbols instead of just rectangles with text you can do so by using the annotator syntax to declare participants as per below.\n\nHere are the available annotators:\n\nThe participants can have a convenient identifier and a descriptive label.\n\nMessages can be one of:\n\nYou can think of a sync (blocking) method in a programming language.\n\nYou can think of an async (non-blocking) method in a programming language. Fire an event and forget about it.\n\nWe use new keyword to create an object.\n\nThere are three ways to express a reply message:\n\nThe third way @return is rarely used, but it is useful when you want to return to one level up.\n\nSync messages and Creation messages are naturally nestable with {}.\n\nIt is possible to add comments to a sequence diagram with // comment syntax. Comments will be rendered above the messages or fragments. Comments on other places are ignored. Markdown is supported.\n\nSee the example below:\n\nIt is possible to express loops in a ZenUML diagram. This is done by any of the following notations:\n\nSee the example below:\n\nIt is possible to express alternative paths in a sequence diagram. This is done by the notation\n\nSee the example below:\n\nIt is possible to render an opt fragment. This is done by the notation\n\nSee the example below:\n\nIt is possible to show actions that are happening in parallel.\n\nThis is done by the notation\n\nSee the example below:\n\nIt is possible to indicate a stop of the sequence within the flow (usually used to model exceptions).\n\nThis is done by the notation\n\nSee the example below:\n\nZenuml uses the experimental lazy loading & async rendering features which could change in the future.\n\nYou can use this method to add mermaid including the zenuml diagram to a web page:",
+  "headings": [
+    {
+      "level": "h1",
+      "text": "ZenUML ​",
+      "id": "zenuml"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Syntax ​",
+      "id": "syntax"
+    },
+    {
+      "level": "h3",
+      "text": "Participants ​",
+      "id": "participants"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Annotators ​",
+      "id": "annotators"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Aliases ​",
+      "id": "aliases"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Messages ​",
+      "id": "messages"
+    },
+    {
+      "level": "h3",
+      "text": "Sync message ​",
+      "id": "sync-message"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Async message ​",
+      "id": "async-message"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Creation message ​",
+      "id": "creation-message"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Reply message ​",
+      "id": "reply-message"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Nesting ​",
+      "id": "nesting"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Comments ​",
+      "id": "comments"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Loops ​",
+      "id": "loops"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Alt ​",
+      "id": "alt"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Opt ​",
+      "id": "opt"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Parallel ​",
+      "id": "parallel"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Try/Catch/Finally (Break) ​",
+      "id": "try-catch-finally-break"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Integrating with your library/website. ​",
+      "id": "integrating-with-your-library-website"
+    }
+  ],
+  "code_samples": [
+    {
+      "code": "while(condition) {\n    ...statements...\n}",
+      "language": "unknown"
+    },
+    {
+      "code": "if(condition1) {\n    ...statements...\n} else if(condition2) {\n    ...statements...\n} else {\n    ...statements...\n}",
+      "language": "unknown"
+    },
+    {
+      "code": "opt {\n  ...statements...\n}",
+      "language": "unknown"
+    },
+    {
+      "code": "par {\n  statement1\n  statement2\n  statement3\n}",
+      "language": "unknown"
+    },
+    {
+      "code": "try {\n  ...statements...\n} catch {\n  ...statements...\n} finally {\n  ...statements...\n}",
+      "language": "unknown"
+    },
+    {
+      "code": "<script type=\"module\">\n  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';\n  import zenuml from 'https://cdn.jsdelivr.net/npm/@mermaid-js/mermaid-zenuml@0.1.0/dist/mermaid-zenuml.esm.min.mjs';\n  await mermaid.registerExternalDiagrams([zenuml]);\n</script>",
+      "language": "python"
+    }
+  ],
+  "patterns": [],
+  "links": [
+    "https://mermaid.js.org/syntax/zenuml.html",
+    "https://mermaid.js.org/intro/syntax-reference.html",
+    "https://mermaid.js.org/syntax/flowchart.html",
+    "https://mermaid.js.org/syntax/sequenceDiagram.html",
+    "https://mermaid.js.org/syntax/classDiagram.html",
+    "https://mermaid.js.org/syntax/stateDiagram.html",
+    "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
+    "https://mermaid.js.org/syntax/userJourney.html",
+    "https://mermaid.js.org/syntax/gantt.html",
+    "https://mermaid.js.org/syntax/pie.html",
+    "https://mermaid.js.org/syntax/quadrantChart.html",
+    "https://mermaid.js.org/syntax/requirementDiagram.html",
+    "https://mermaid.js.org/syntax/gitgraph.html",
+    "https://mermaid.js.org/syntax/c4.html",
+    "https://mermaid.js.org/syntax/mindmap.html",
+    "https://mermaid.js.org/syntax/timeline.html",
+    "https://mermaid.js.org/syntax/sankey.html",
+    "https://mermaid.js.org/syntax/xyChart.html",
+    "https://mermaid.js.org/syntax/block.html",
+    "https://mermaid.js.org/syntax/packet.html",
+    "https://mermaid.js.org/syntax/kanban.html",
+    "https://mermaid.js.org/syntax/architecture.html",
+    "https://mermaid.js.org/syntax/radar.html",
+    "https://mermaid.js.org/syntax/treemap.html",
+    "https://mermaid.js.org/syntax/examples.html"
+  ]
+}

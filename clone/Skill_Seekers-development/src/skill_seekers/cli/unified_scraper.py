@@ -23,10 +23,10 @@ from typing import Dict, List, Any, Optional
 
 # Import validators and scrapers
 try:
-    from config_validator import ConfigValidator, validate_config
-    from conflict_detector import ConflictDetector
-    from merge_sources import RuleBasedMerger, ClaudeEnhancedMerger
-    from unified_skill_builder import UnifiedSkillBuilder
+    from skill_seekers.cli.config_validator import ConfigValidator, validate_config
+    from skill_seekers.cli.conflict_detector import ConflictDetector
+    from skill_seekers.cli.merge_sources import RuleBasedMerger, ClaudeEnhancedMerger
+    from skill_seekers.cli.unified_skill_builder import UnifiedSkillBuilder
 except ImportError as e:
     print(f"Error importing modules: {e}")
     print("Make sure you're running from the project root directory")
@@ -129,9 +129,20 @@ class UnifiedScraper:
             'max_pages': source.get('max_pages', 100)
         }
 
+        # Pass through llms.txt settings (so unified configs behave the same as doc_scraper configs)
+        if 'llms_txt_url' in source:
+            doc_config['llms_txt_url'] = source.get('llms_txt_url')
+
+        if 'skip_llms_txt' in source:
+            doc_config['skip_llms_txt'] = source.get('skip_llms_txt')
+
+        # Optional: support overriding start URLs
+        if 'start_urls' in source:
+            doc_config['start_urls'] = source.get('start_urls')
+
         # Write temporary config
         temp_config_path = os.path.join(self.data_dir, 'temp_docs_config.json')
-        with open(temp_config_path, 'w') as f:
+        with open(temp_config_path, 'w', encoding='utf-8') as f:
             json.dump(doc_config, f, indent=2)
 
         # Run doc_scraper as subprocess
@@ -150,7 +161,7 @@ class UnifiedScraper:
         docs_data_file = f"output/{doc_config['name']}_data/summary.json"
 
         if os.path.exists(docs_data_file):
-            with open(docs_data_file, 'r') as f:
+            with open(docs_data_file, 'r', encoding='utf-8') as f:
                 summary = json.load(f)
 
             self.scraped_data['documentation'] = {
@@ -168,10 +179,8 @@ class UnifiedScraper:
 
     def _scrape_github(self, source: Dict[str, Any]):
         """Scrape GitHub repository."""
-        sys.path.insert(0, str(Path(__file__).parent))
-
         try:
-            from github_scraper import GitHubScraper
+            from skill_seekers.cli.github_scraper import GitHubScraper
         except ImportError:
             logger.error("github_scraper.py not found")
             return
@@ -191,6 +200,12 @@ class UnifiedScraper:
             'local_repo_path': source.get('local_repo_path')  # Pass local_repo_path from config
         }
 
+        # Pass directory exclusions if specified (optional)
+        if 'exclude_dirs' in source:
+            github_config['exclude_dirs'] = source['exclude_dirs']
+        if 'exclude_dirs_additional' in source:
+            github_config['exclude_dirs_additional'] = source['exclude_dirs_additional']
+
         # Scrape
         logger.info(f"Scraping GitHub repository: {source['repo']}")
         scraper = GitHubScraper(github_config)
@@ -198,7 +213,7 @@ class UnifiedScraper:
 
         # Save data
         github_data_file = os.path.join(self.data_dir, 'github_data.json')
-        with open(github_data_file, 'w') as f:
+        with open(github_data_file, 'w', encoding='utf-8') as f:
             json.dump(github_data, f, indent=2, ensure_ascii=False)
 
         self.scraped_data['github'] = {
@@ -210,10 +225,8 @@ class UnifiedScraper:
 
     def _scrape_pdf(self, source: Dict[str, Any]):
         """Scrape PDF document."""
-        sys.path.insert(0, str(Path(__file__).parent))
-
         try:
-            from pdf_scraper import PDFToSkillConverter
+            from skill_seekers.cli.pdf_scraper import PDFToSkillConverter
         except ImportError:
             logger.error("pdf_scraper.py not found")
             return
@@ -234,7 +247,7 @@ class UnifiedScraper:
 
         # Save data
         pdf_data_file = os.path.join(self.data_dir, 'pdf_data.json')
-        with open(pdf_data_file, 'w') as f:
+        with open(pdf_data_file, 'w', encoding='utf-8') as f:
             json.dump(pdf_data, f, indent=2, ensure_ascii=False)
 
         self.scraped_data['pdf'] = {
@@ -270,10 +283,10 @@ class UnifiedScraper:
             return []
 
         # Load data files
-        with open(docs_data['data_file'], 'r') as f:
+        with open(docs_data['data_file'], 'r', encoding='utf-8') as f:
             docs_json = json.load(f)
 
-        with open(github_data['data_file'], 'r') as f:
+        with open(github_data['data_file'], 'r', encoding='utf-8') as f:
             github_json = json.load(f)
 
         # Detect conflicts
@@ -320,10 +333,10 @@ class UnifiedScraper:
         github_data = self.scraped_data.get('github', {})
 
         # Load data
-        with open(docs_data['data_file'], 'r') as f:
+        with open(docs_data['data_file'], 'r', encoding='utf-8') as f:
             docs_json = json.load(f)
 
-        with open(github_data['data_file'], 'r') as f:
+        with open(github_data['data_file'], 'r', encoding='utf-8') as f:
             github_json = json.load(f)
 
         # Choose merger
@@ -337,7 +350,7 @@ class UnifiedScraper:
 
         # Save merged data
         merged_file = os.path.join(self.data_dir, 'merged_data.json')
-        with open(merged_file, 'w') as f:
+        with open(merged_file, 'w', encoding='utf-8') as f:
             json.dump(merged_data, f, indent=2, ensure_ascii=False)
 
         logger.info(f"✅ Merged data saved: {merged_file}")
@@ -359,7 +372,7 @@ class UnifiedScraper:
         conflicts = []
         conflicts_file = os.path.join(self.data_dir, 'conflicts.json')
         if os.path.exists(conflicts_file):
-            with open(conflicts_file, 'r') as f:
+            with open(conflicts_file, 'r', encoding='utf-8') as f:
                 conflicts_data = json.load(f)
                 conflicts = conflicts_data.get('conflicts', [])
 

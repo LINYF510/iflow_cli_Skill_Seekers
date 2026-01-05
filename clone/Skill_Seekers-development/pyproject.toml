@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skill-seekers"
-version = "2.1.1"
+version = "2.5.2"
 description = "Convert documentation websites, GitHub repositories, and PDFs into Claude AI skills"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -42,7 +42,8 @@ dependencies = [
     "requests>=2.32.5",
     "beautifulsoup4>=4.14.2",
     "PyGithub>=2.5.0",
-    "mcp>=1.18.0",
+    "GitPython>=3.1.40",
+    "mcp>=1.25,<2",
     "httpx>=0.28.1",
     "httpx-sse>=0.4.3",
     "PyMuPDF>=1.24.14",
@@ -60,13 +61,14 @@ dependencies = [
 # Development dependencies
 dev = [
     "pytest>=8.4.2",
+    "pytest-asyncio>=0.24.0",
     "pytest-cov>=7.0.0",
     "coverage>=7.11.0",
 ]
 
 # MCP server dependencies (included by default, but optional)
 mcp = [
-    "mcp>=1.18.0",
+    "mcp>=1.25,<2",
     "httpx>=0.28.1",
     "httpx-sse>=0.4.3",
     "uvicorn>=0.38.0",
@@ -74,17 +76,37 @@ mcp = [
     "sse-starlette>=3.0.2",
 ]
 
+# LLM platform-specific dependencies
+# Google Gemini support
+gemini = [
+    "google-generativeai>=0.8.0",
+]
+
+# OpenAI ChatGPT support
+openai = [
+    "openai>=1.0.0",
+]
+
+# All LLM platforms combined
+all-llms = [
+    "google-generativeai>=0.8.0",
+    "openai>=1.0.0",
+]
+
 # All optional dependencies combined
 all = [
     "pytest>=8.4.2",
+    "pytest-asyncio>=0.24.0",
     "pytest-cov>=7.0.0",
     "coverage>=7.11.0",
-    "mcp>=1.18.0",
+    "mcp>=1.25,<2",
     "httpx>=0.28.1",
     "httpx-sse>=0.4.3",
     "uvicorn>=0.38.0",
     "starlette>=0.48.0",
     "sse-starlette>=3.0.2",
+    "google-generativeai>=0.8.0",
+    "openai>=1.0.0",
 ]
 
 [project.urls]
@@ -106,12 +128,16 @@ skill-seekers-enhance = "skill_seekers.cli.enhance_skill_local:main"
 skill-seekers-package = "skill_seekers.cli.package_skill:main"
 skill-seekers-upload = "skill_seekers.cli.upload_skill:main"
 skill-seekers-estimate = "skill_seekers.cli.estimate_pages:main"
+skill-seekers-install = "skill_seekers.cli.install_skill:main"
+skill-seekers-install-agent = "skill_seekers.cli.install_agent:main"
 
 [tool.setuptools]
-packages = ["skill_seekers", "skill_seekers.cli", "skill_seekers.mcp", "skill_seekers.mcp.tools"]
+package-dir = {"" = "src"}
 
-[tool.setuptools.package-dir]
-"" = "src"
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["skill_seekers*"]
+namespaces = false
 
 [tool.setuptools.package-data]
 skill_seekers = ["py.typed"]
@@ -122,6 +148,12 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short --strict-markers"
+markers = [
+    "asyncio: mark test as an async test",
+    "slow: mark test as slow running",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.run]
 source = ["src/skill_seekers"]
@@ -141,6 +173,7 @@ exclude_lines = [
 [tool.uv]
 dev-dependencies = [
     "pytest>=8.4.2",
+    "pytest-asyncio>=0.24.0",
     "pytest-cov>=7.0.0",
     "coverage>=7.11.0",
 ]

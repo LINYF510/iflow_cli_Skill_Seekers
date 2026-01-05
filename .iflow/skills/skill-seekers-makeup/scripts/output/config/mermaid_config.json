@@ -1,0 +1,45 @@
+{
+  "name": "mermaid",
+  "description": "Mermaid diagram syntax and usage. Use when creating flowcharts, sequence diagrams, Gantt charts, class diagrams, state diagrams, ER diagrams, user journey diagrams, or any Mermaid-based diagrams",
+  "base_url": "https://mermaid.js.org",
+  "start_urls": [
+    "https://mermaid.js.org/syntax/flowchart.html"
+  ],
+  "selectors": {
+    "main_content": "main, article, div[role='main']",
+    "title": "h1",
+    "code_blocks": "pre code"
+  },
+  "url_patterns": {
+    "include": [
+      "/syntax/flowchart.html",
+      "/syntax",
+      "/syntax/"
+    ],
+    "exclude": [
+      "/login",
+      "/register",
+      "/signup",
+      "/signin",
+      "/logout",
+      "/auth",
+      "/account",
+      "/profile",
+      "/search",
+      "/sitemap",
+      "/feed",
+      "/rss",
+      "/blog",
+      "/news",
+      "/community",
+      "/forum",
+      "/comments",
+      "/discussions",
+      "/issues",
+      "/pull"
+    ]
+  },
+  "rate_limit": 0.25,
+  "max_pages": 200,
+  "force_rescrape": true
+}

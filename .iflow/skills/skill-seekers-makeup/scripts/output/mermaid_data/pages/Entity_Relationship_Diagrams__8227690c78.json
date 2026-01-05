@@ -1,0 +1,258 @@
+{
+  "url": "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
+  "title": "Entity Relationship Diagrams ​",
+  "content": "An entity–relationship model (or ER model) describes interrelated things of interest in a specific domain of knowledge. A basic ER model is composed of entity types (which classify the things of interest) and specifies relationships that can exist between entities (instances of those entity types) Wikipedia.\n\nNote that practitioners of ER modelling almost always refer to entity types simply as entities. For example the CUSTOMER entity type would be referred to simply as the CUSTOMER entity. This is so common it would be inadvisable to do anything else, but technically an entity is an abstract instance of an entity type, and this is what an ER diagram shows - abstract instances, and the relationships between them. This is why entities are always named using singular nouns.\n\nMermaid can render ER diagrams\n\nEntity names are often capitalised, although there is no accepted standard on this, and it is not required in Mermaid.\n\nRelationships between entities are represented by lines with end markers representing cardinality. Mermaid uses the most popular crow's foot notation. The crow's foot intuitively conveys the possibility of many instances of the entity that it connects to.\n\nER diagrams can be used for various purposes, ranging from abstract logical models devoid of any implementation details, through to physical models of relational database tables. It can be useful to include attribute definitions on ER diagrams to aid comprehension of the purpose and meaning of entities. These do not necessarily need to be exhaustive; often a small subset of attributes is enough. Mermaid allows them to be defined in terms of their type and name.\n\nWhen including attributes on ER diagrams, you must decide whether to include foreign keys as attributes. This probably depends on how closely you are trying to represent relational table structures. If your diagram is a logical model which is not meant to imply a relational implementation, then it is better to leave these out because the associative relationships already convey the way that entities are associated. For example, a JSON data structure can implement a one-to-many relationship without the need for foreign key properties, using arrays. Similarly an object-oriented programming language may use pointers or references to collections. Even for models that are intended for relational implementation, you might decide that inclusion of foreign key attributes duplicates information already portrayed by the relationships, and does not add meaning to entities. Ultimately, it's your choice.\n\nMermaid syntax for ER diagrams is compatible with PlantUML, with an extension to label the relationship. Each statement consists of the following parts:\n\nThis statement can be read as a property contains one or more rooms, and a room is part of one and only one property. You can see that the label here is from the first entity's perspective: a property contains a room, but a room does not contain a property. When considered from the perspective of the second entity, the equivalent label is usually very easy to infer. (Some ER diagrams label relationships from both perspectives, but this is not supported here, and is usually superfluous).\n\nOnly the first-entity part of a statement is mandatory. This makes it possible to show an entity with no relationships, which can be useful during iterative construction of diagrams. If any other parts of a statement are specified, then all parts are mandatory.\n\nEntity names, relationships, and attributes all support unicode text.\n\nMarkdown formatting and text is also supported.\n\nThe relationship part of each statement can be broken down into three sub-components:\n\nCardinality is a property that describes how many elements of another entity can be related to the entity in question. In the above example a PROPERTY can have one or more ROOM instances associated to it, whereas a ROOM can only be associated with one PROPERTY. In each cardinality marker there are two characters. The outermost character represents a maximum value, and the innermost character represents a minimum value. The table below summarises possible cardinalities.\n\nRelationships may be classified as either identifying or non-identifying and these are rendered with either solid or dashed lines respectively. This is relevant when one of the entities in question cannot have independent existence without the other. For example a firm that insures people to drive cars might need to store data on NAMED-DRIVERs. In modelling this we might start out by observing that a CAR can be driven by many PERSON instances, and a PERSON can drive many CARs - both entities can exist without the other, so this is a non-identifying relationship that we might specify in Mermaid as: PERSON }|..|{ CAR : \"driver\". Note the two dots in the middle of the relationship that will result in a dashed line being drawn between the two entities. But when this many-to-many relationship is resolved into two one-to-many relationships, we observe that a NAMED-DRIVER cannot exist without both a PERSON and a CAR - the relationships become identifying and would be specified using hyphens, which translate to a solid line:\n\nAttributes can be defined for entities by specifying the entity name followed by a block containing multiple type name pairs, where a block is delimited by an opening { and a closing }. The attributes are rendered inside the entity boxes. For example:\n\nThe type values must begin with an alphabetic character and may contain digits, hyphens, underscores, parentheses and square brackets. The name values follow a similar format to type, but may start with an asterisk as another option to indicate an attribute is a primary key. Other than that, there are no restrictions, and there is no implicit set of valid data types.\n\nAn alias can be added to an entity using square brackets. If provided, the alias will be showed in the diagram instead of the entity name. Alias names follow all of the same rules as entity names.\n\nAttributes may also have a key or comment defined. Keys can be PK, FK or UK, for Primary Key, Foreign Key or Unique Key (markdown formatting and unicode is not supported for keys). To specify multiple key constraints on a single attribute, separate them with a comma (e.g., PK, FK). A comment is defined by double quotes at the end of an attribute. Comments themselves cannot have double-quote characters in them.\n\nThe direction statement declares the direction of the diagram.\n\nThis declares that the diagram is oriented from top to bottom (TB). This can be reversed to be oriented from bottom to top (BT).\n\nThis declares that the diagram is oriented from left to right (LR). This can be reversed to be oriented from right to left (RL).\n\nPossible diagram orientations are:\n\nIt is possible to apply specific styles such as a thicker border or a different background color to a node.\n\nIt is also possible to attach styles to a list of nodes in one statement:\n\nMore convenient than defining the style every time is to define a class of styles and attach this class to the nodes that should have a different look.\n\nA class definition looks like the example below:\n\nIt is also possible to define multiple classes in one statement:\n\nAttachment of a class to a node is done as per below:\n\nIt is also possible to attach a class to a list of nodes in one statement:\n\nMultiple classes can be attached at the same time as well:\n\nA shorter form of adding a class is to attach the classname to the node using the :::operator as per below:\n\nThis form can be used when declaring relationships between entities:\n\nSimilar to the class statement, the shorthand syntax can also apply multiple classes at once:\n\nIf a class is named default it will be assigned to all classes without specific class definitions.\n\nNote: Custom styles from style or other class statements take priority and will overwrite the default styles. (e.g. The default class gives nodes a background color of pink but the blue class will give that node a background color of blue if applied.)\n\nThe layout of the diagram is handled by render(). The default layout is dagre.\n\nFor larger or more-complex diagrams, you can alternatively apply the ELK (Eclipse Layout Kernel) layout using your YAML frontmatter's config. For more information, see Customizing ELK Layout.\n\nYour Mermaid code should be similar to the following:\n\nNote that the site needs to use mermaid version 9.4+ for this to work and have this featured enabled in the lazy-loading configuration.",
+  "headings": [
+    {
+      "level": "h1",
+      "text": "Entity Relationship Diagrams ​",
+      "id": "entity-relationship-diagrams"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Syntax ​",
+      "id": "syntax"
+    },
+    {
+      "level": "h3",
+      "text": "Entities and Relationships ​",
+      "id": "entities-and-relationships"
+    },
+    {
+      "level": "h4",
+      "text": "Unicode text ​",
+      "id": "unicode-text"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h4",
+      "text": "Markdown formatting ​",
+      "id": "markdown-formatting"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Relationship Syntax ​",
+      "id": "relationship-syntax"
+    },
+    {
+      "level": "h3",
+      "text": "Identification ​",
+      "id": "identification"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Attributes ​",
+      "id": "attributes"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Entity Name Aliases ​",
+      "id": "entity-name-aliases"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h4",
+      "text": "Attribute Keys and Comments ​",
+      "id": "attribute-keys-and-comments"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Direction ​",
+      "id": "direction"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Styling a node ​",
+      "id": "styling-a-node"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h4",
+      "text": "Classes ​",
+      "id": "classes"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Default class ​",
+      "id": "default-class"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Configuration ​",
+      "id": "configuration"
+    },
+    {
+      "level": "h3",
+      "text": "Layout ​",
+      "id": "layout"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    }
+  ],
+  "code_samples": [
+    {
+      "code": "<first-entity> [<relationship> <second-entity> : <relationship-label>]",
+      "language": "typescript"
+    },
+    {
+      "code": "PROPERTY ||--|{ ROOM : contains",
+      "language": "css"
+    },
+    {
+      "code": "style nodeId1,nodeId2 styleList",
+      "language": "unknown"
+    },
+    {
+      "code": "classDef className fill:#f9f,stroke:#333,stroke-width:4px",
+      "language": "json"
+    },
+    {
+      "code": "classDef firstClassName,secondClassName font-size:12pt",
+      "language": "json"
+    },
+    {
+      "code": "class nodeId1 className",
+      "language": "php"
+    },
+    {
+      "code": "class nodeId1,nodeId2 className",
+      "language": "php"
+    },
+    {
+      "code": "class nodeId1,nodeId2 className1,className2",
+      "language": "php"
+    },
+    {
+      "code": "nodeId:::className1,className2",
+      "language": "julia"
+    },
+    {
+      "code": "classDef default fill:#f9f,stroke:#333,stroke-width:4px;",
+      "language": "json"
+    },
+    {
+      "code": "---\nconfig:\n  layout: elk\n---",
+      "language": "yaml"
+    }
+  ],
+  "patterns": [
+    {
+      "description": "Entity Relationship Diagrams ​An entity–relationship model (or ER model) describes interrelated things of interest in a specific domain of knowledge. A basic ER model is composed of entity types (which classify the things of interest) and specifies relationships that can exist between entities (instances of those entity types) Wikipedia.Note that practitioners of ER modelling almost always refer to entity types simply as entities. For example the CUSTOMER entity type would be referred to simply as the CUSTOMER entity. This is so common it would be inadvisable to do anything else, but technically an entity is an abstract instance of an entity type, and this is what an ER diagram shows - abstract instances, and the relationships between them. This is why entities are always named using singular nouns.Mermaid can render ER diagramsCode:mermaidCtrl + Enter|Run ▶Entity names are often capitalised, although there is no accepted standard on this, and it is not required in Mermaid.Relationships between entities are represented by lines with end markers representing cardinality. Mermaid uses the most popular crow's foot notation. The crow's foot intuitively conveys the possibility of many instances of the entity that it connects to.ER diagrams can be used for various purposes, ranging from abstract logical models devoid of any implementation details, through to physical models of relational database tables. It can be useful to include attribute definitions on ER diagrams to aid comprehension of the purpose and meaning of entities. These do not necessarily need to be exhaustive; often a small subset of attributes is enough. Mermaid allows them to be defined in terms of their type and name.Code:mermaidCtrl + Enter|Run ▶When including attributes on ER diagrams, you must decide whether to include foreign keys as attributes. This probably depends on how closely you are trying to represent relational table structures. If your diagram is a logical model which is not meant to imply a relational implementation, then it is better to leave these out because the associative relationships already convey the way that entities are associated. For example, a JSON data structure can implement a one-to-many relationship without the need for foreign key properties, using arrays. Similarly an object-oriented programming language may use pointers or references to collections. Even for models that are intended for relational implementation, you might decide that inclusion of foreign key attributes duplicates information already portrayed by the relationships, and does not add meaning to entities. Ultimately, it's your choice.Syntax ​Entities and Relationships ​Mermaid syntax for ER diagrams is compatible with PlantUML, with an extension to label the relationship. Each statement consists of the following parts: <first-entity> [<relationship> <second-entity> : <relationship-label>]Where:first-entity is the name of an entity. Names support any unicode characters and can include spaces if surrounded by double quotes (e.g. \"name with space\").relationship describes the way that both entities inter-relate. See below.second-entity is the name of the other entity.relationship-label describes the relationship from the perspective of the first entity.For example: PROPERTY ||--|{ ROOM : containsThis statement can be read as a property contains one or more rooms, and a room is part of one and only one property. You can see that the label here is from the first entity's perspective: a property contains a room, but a room does not contain a property. When considered from the perspective of the second entity, the equivalent label is usually very easy to infer. (Some ER diagrams label relationships from both perspectives, but this is not supported here, and is usually superfluous).Only the first-entity part of a statement is mandatory. This makes it possible to show an entity with no relationships, which can be useful during iterative construction of diagrams. If any other parts of a statement are specified, then all parts are mandatory.Unicode text ​Entity names, relationships, and attributes all support unicode text.Code:mermaidCtrl + Enter|Run ▶Markdown formatting ​Markdown formatting and text is also supported.Code:mermaidCtrl + Enter|Run ▶Relationship Syntax ​The relationship part of each statement can be broken down into three sub-components:the cardinality of the first entity with respect to the secondwhether the relationship confers identity on a 'child' entitythe cardinality of the second entity with respect to the firstCardinality is a property that describes how many elements of another entity can be related to the entity in question. In the above example a PROPERTY can have one or more ROOM instances associated to it, whereas a ROOM can only be associated with one PROPERTY. In each cardinality marker there are two characters. The outermost character represents a maximum value, and the innermost character represents a minimum value. The table below summarises possible cardinalities.Value (left)Value (right)Meaning|oo|Zero or one||||Exactly one}oo{Zero or more (no upper limit)}||{One or more (no upper limit)AliasesValue (left)Value (right)Alias forone or zeroone or zeroZero or onezero or onezero or oneZero or oneone or moreone or moreOne or moreone or manyone or manyOne or moremany(1)many(1)One or more1+1+One or morezero or morezero or moreZero or morezero or manyzero or manyZero or moremany(0)many(0)Zero or more0+0+Zero or moreonly oneonly oneExactly one11Exactly oneIdentification ​Relationships may be classified as either identifying or non-identifying and these are rendered with either solid or dashed lines respectively. This is relevant when one of the entities in question cannot have independent existence without the other. For example a firm that insures people to drive cars might need to store data on NAMED-DRIVERs. In modelling this we might start out by observing that a CAR can be driven by many PERSON instances, and a PERSON can drive many CARs - both entities can exist without the other, so this is a non-identifying relationship that we might specify in Mermaid as: PERSON }|..|{ CAR : \"driver\". Note the two dots in the middle of the relationship that will result in a dashed line being drawn between the two entities. But when this many-to-many relationship is resolved into two one-to-many relationships, we observe that a NAMED-DRIVER cannot exist without both a PERSON and a CAR - the relationships become identifying and would be specified using hyphens, which translate to a solid line:ValueAlias for--identifying..non-identifyingAliasesValueAlias fortoidentifyingoptionally tonon-identifyingCode:mermaidCtrl + Enter|Run ▶Code:mermaidCtrl + Enter|Run ▶Attributes ​Attributes can be defined for entities by specifying the entity name followed by a block containing multiple type name pairs, where a block is delimited by an opening { and a closing }. The attributes are rendered inside the entity boxes. For example:Code:mermaidCtrl + Enter|Run ▶The type values must begin with an alphabetic character and may contain digits, hyphens, underscores, parentheses and square brackets. The name values follow a similar format to type, but may start with an asterisk as another option to indicate an attribute is a primary key. Other than that, there are no restrictions, and there is no implicit set of valid data types.Entity Name Aliases ​An alias can be added to an entity using square brackets. If provided, the alias will be showed in the diagram instead of the entity name. Alias names follow all of the same rules as entity names.Code:mermaidCtrl + Enter|Run ▶Attribute Keys and Comments ​Attributes may also have a key or comment defined. Keys can be PK, FK or UK, for Primary Key, Foreign Key or Unique Key (markdown formatting and unicode is not supported for keys). To specify multiple key constraints on a single attribute, separate them with a comma (e.g., PK, FK). A comment is defined by double quotes at the end of an attribute. Comments themselves cannot have double-quote characters in them.Code:mermaidCtrl + Enter|Run ▶Direction ​The direction statement declares the direction of the diagram.This declares that the diagram is oriented from top to bottom (TB). This can be reversed to be oriented from bottom to top (BT).Code:mermaidCtrl + Enter|Run ▶This declares that the diagram is oriented from left to right (LR). This can be reversed to be oriented from right to left (RL).Code:mermaidCtrl + Enter|Run ▶Possible diagram orientations are:TB - Top to bottomBT - Bottom to topRL - Right to leftLR - Left to rightStyling a node ​It is possible to apply specific styles such as a thicker border or a different background color to a node.Code:mermaidCtrl + Enter|Run ▶It is also possible to attach styles to a list of nodes in one statement: style nodeId1,nodeId2 styleListClasses ​More convenient than defining the style every time is to define a class of styles and attach this class to the nodes that should have a different look.A class definition looks like the example below: classDef className fill:#f9f,stroke:#333,stroke-width:4pxIt is also possible to define multiple classes in one statement: classDef firstClassName,secondClassName font-size:12ptAttachment of a class to a node is done as per below: class nodeId1 classNameIt is also possible to attach a class to a list of nodes in one statement: class nodeId1,nodeId2 classNameMultiple classes can be attached at the same time as well: class nodeId1,nodeId2 className1,className2A shorter form of adding a class is to attach the classname to the node using the :::operator as per below:Code:mermaidCtrl + Enter|Run ▶This form can be used when declaring relationships between entities:Code:mermaidCtrl + Enter|Run ▶Similar to the class statement, the shorthand syntax can also apply multiple classes at once: nodeId:::className1,className2Default class ​If a class is named default it will be assigned to all classes without specific class definitions. classDef default fill:#f9f,stroke:#333,stroke-width:4px;Note: Custom styles from style or other class statements take priority and will overwrite the default styles. (e.g. The default class gives nodes a background color of pink but the blue class will give that node a background color of blue if applied.)Code:mermaidCtrl + Enter|Run ▶Configuration ​Layout ​The layout of the diagram is handled by render(). The default layout is dagre.For larger or more-complex diagrams, you can alternatively apply the ELK (Eclipse Layout Kernel) layout using your YAML frontmatter's config. For more information, see Customizing ELK Layout.yaml--- config: layout: elk ---Your Mermaid code should be similar to the following:Code:mermaidCtrl + Enter|Run ▶INFONote that the site needs to use mermaid version 9.4+ for this to work and have this featured enabled in the lazy-loading configuration.",
+      "code": "CUSTOMER"
+    },
+    {
+      "description": "Entity Relationship Diagrams ​An entity–relationship model (or ER model) describes interrelated things of interest in a specific domain of knowledge. A basic ER model is composed of entity types (which classify the things of interest) and specifies relationships that can exist between entities (instances of those entity types) Wikipedia.Note that practitioners of ER modelling almost always refer to entity types simply as entities. For example the CUSTOMER entity type would be referred to simply as the CUSTOMER entity. This is so common it would be inadvisable to do anything else, but technically an entity is an abstract instance of an entity type, and this is what an ER diagram shows - abstract instances, and the relationships between them. This is why entities are always named using singular nouns.Mermaid can render ER diagramsCode:mermaidCtrl + Enter|Run ▶Entity names are often capitalised, although there is no accepted standard on this, and it is not required in Mermaid.Relationships between entities are represented by lines with end markers representing cardinality. Mermaid uses the most popular crow's foot notation. The crow's foot intuitively conveys the possibility of many instances of the entity that it connects to.ER diagrams can be used for various purposes, ranging from abstract logical models devoid of any implementation details, through to physical models of relational database tables. It can be useful to include attribute definitions on ER diagrams to aid comprehension of the purpose and meaning of entities. These do not necessarily need to be exhaustive; often a small subset of attributes is enough. Mermaid allows them to be defined in terms of their type and name.Code:mermaidCtrl + Enter|Run ▶When including attributes on ER diagrams, you must decide whether to include foreign keys as attributes. This probably depends on how closely you are trying to represent relational table structures. If your diagram is a logical model which is not meant to imply a relational implementation, then it is better to leave these out because the associative relationships already convey the way that entities are associated. For example, a JSON data structure can implement a one-to-many relationship without the need for foreign key properties, using arrays. Similarly an object-oriented programming language may use pointers or references to collections. Even for models that are intended for relational implementation, you might decide that inclusion of foreign key attributes duplicates information already portrayed by the relationships, and does not add meaning to entities. Ultimately, it's your choice.Syntax ​Entities and Relationships ​Mermaid syntax for ER diagrams is compatible with PlantUML, with an extension to label the relationship. Each statement consists of the following parts: <first-entity> [<relationship> <second-entity> : <relationship-label>]Where:first-entity is the name of an entity. Names support any unicode characters and can include spaces if surrounded by double quotes (e.g. \"name with space\").relationship describes the way that both entities inter-relate. See below.second-entity is the name of the other entity.relationship-label describes the relationship from the perspective of the first entity.For example: PROPERTY ||--|{ ROOM : containsThis statement can be read as a property contains one or more rooms, and a room is part of one and only one property. You can see that the label here is from the first entity's perspective: a property contains a room, but a room does not contain a property. When considered from the perspective of the second entity, the equivalent label is usually very easy to infer. (Some ER diagrams label relationships from both perspectives, but this is not supported here, and is usually superfluous).Only the first-entity part of a statement is mandatory. This makes it possible to show an entity with no relationships, which can be useful during iterative construction of diagrams. If any other parts of a statement are specified, then all parts are mandatory.Unicode text ​Entity names, relationships, and attributes all support unicode text.Code:mermaidCtrl + Enter|Run ▶Markdown formatting ​Markdown formatting and text is also supported.Code:mermaidCtrl + Enter|Run ▶Relationship Syntax ​The relationship part of each statement can be broken down into three sub-components:the cardinality of the first entity with respect to the secondwhether the relationship confers identity on a 'child' entitythe cardinality of the second entity with respect to the firstCardinality is a property that describes how many elements of another entity can be related to the entity in question. In the above example a PROPERTY can have one or more ROOM instances associated to it, whereas a ROOM can only be associated with one PROPERTY. In each cardinality marker there are two characters. The outermost character represents a maximum value, and the innermost character represents a minimum value. The table below summarises possible cardinalities.Value (left)Value (right)Meaning|oo|Zero or one||||Exactly one}oo{Zero or more (no upper limit)}||{One or more (no upper limit)AliasesValue (left)Value (right)Alias forone or zeroone or zeroZero or onezero or onezero or oneZero or oneone or moreone or moreOne or moreone or manyone or manyOne or moremany(1)many(1)One or more1+1+One or morezero or morezero or moreZero or morezero or manyzero or manyZero or moremany(0)many(0)Zero or more0+0+Zero or moreonly oneonly oneExactly one11Exactly oneIdentification ​Relationships may be classified as either identifying or non-identifying and these are rendered with either solid or dashed lines respectively. This is relevant when one of the entities in question cannot have independent existence without the other. For example a firm that insures people to drive cars might need to store data on NAMED-DRIVERs. In modelling this we might start out by observing that a CAR can be driven by many PERSON instances, and a PERSON can drive many CARs - both entities can exist without the other, so this is a non-identifying relationship that we might specify in Mermaid as: PERSON }|..|{ CAR : \"driver\". Note the two dots in the middle of the relationship that will result in a dashed line being drawn between the two entities. But when this many-to-many relationship is resolved into two one-to-many relationships, we observe that a NAMED-DRIVER cannot exist without both a PERSON and a CAR - the relationships become identifying and would be specified using hyphens, which translate to a solid line:ValueAlias for--identifying..non-identifyingAliasesValueAlias fortoidentifyingoptionally tonon-identifyingCode:mermaidCtrl + Enter|Run ▶Code:mermaidCtrl + Enter|Run ▶Attributes ​Attributes can be defined for entities by specifying the entity name followed by a block containing multiple type name pairs, where a block is delimited by an opening { and a closing }. The attributes are rendered inside the entity boxes. For example:Code:mermaidCtrl + Enter|Run ▶The type values must begin with an alphabetic character and may contain digits, hyphens, underscores, parentheses and square brackets. The name values follow a similar format to type, but may start with an asterisk as another option to indicate an attribute is a primary key. Other than that, there are no restrictions, and there is no implicit set of valid data types.Entity Name Aliases ​An alias can be added to an entity using square brackets. If provided, the alias will be showed in the diagram instead of the entity name. Alias names follow all of the same rules as entity names.Code:mermaidCtrl + Enter|Run ▶Attribute Keys and Comments ​Attributes may also have a key or comment defined. Keys can be PK, FK or UK, for Primary Key, Foreign Key or Unique Key (markdown formatting and unicode is not supported for keys). To specify multiple key constraints on a single attribute, separate them with a comma (e.g., PK, FK). A comment is defined by double quotes at the end of an attribute. Comments themselves cannot have double-quote characters in them.Code:mermaidCtrl + Enter|Run ▶Direction ​The direction statement declares the direction of the diagram.This declares that the diagram is oriented from top to bottom (TB). This can be reversed to be oriented from bottom to top (BT).Code:mermaidCtrl + Enter|Run ▶This declares that the diagram is oriented from left to right (LR). This can be reversed to be oriented from right to left (RL).Code:mermaidCtrl + Enter|Run ▶Possible diagram orientations are:TB - Top to bottomBT - Bottom to topRL - Right to leftLR - Left to rightStyling a node ​It is possible to apply specific styles such as a thicker border or a different background color to a node.Code:mermaidCtrl + Enter|Run ▶It is also possible to attach styles to a list of nodes in one statement: style nodeId1,nodeId2 styleListClasses ​More convenient than defining the style every time is to define a class of styles and attach this class to the nodes that should have a different look.A class definition looks like the example below: classDef className fill:#f9f,stroke:#333,stroke-width:4pxIt is also possible to define multiple classes in one statement: classDef firstClassName,secondClassName font-size:12ptAttachment of a class to a node is done as per below: class nodeId1 classNameIt is also possible to attach a class to a list of nodes in one statement: class nodeId1,nodeId2 classNameMultiple classes can be attached at the same time as well: class nodeId1,nodeId2 className1,className2A shorter form of adding a class is to attach the classname to the node using the :::operator as per below:Code:mermaidCtrl + Enter|Run ▶This form can be used when declaring relationships between entities:Code:mermaidCtrl + Enter|Run ▶Similar to the class statement, the shorthand syntax can also apply multiple classes at once: nodeId:::className1,className2Default class ​If a class is named default it will be assigned to all classes without specific class definitions. classDef default fill:#f9f,stroke:#333,stroke-width:4px;Note: Custom styles from style or other class statements take priority and will overwrite the default styles. (e.g. The default class gives nodes a background color of pink but the blue class will give that node a background color of blue if applied.)Code:mermaidCtrl + Enter|Run ▶Configuration ​Layout ​The layout of the diagram is handled by render(). The default layout is dagre.For larger or more-complex diagrams, you can alternatively apply the ELK (Eclipse Layout Kernel) layout using your YAML frontmatter's config. For more information, see Customizing ELK Layout.yaml--- config: layout: elk ---Your Mermaid code should be similar to the following:Code:mermaidCtrl + Enter|Run ▶INFONote that the site needs to use mermaid version 9.4+ for this to work and have this featured enabled in the lazy-loading configuration.",
+      "code": "CUSTOMER"
+    },
+    {
+      "description": "For example:",
+      "code": "PROPERTY ||--|{ ROOM : contains"
+    },
+    {
+      "description": "Attributes can be defined for entities by specifying the entity name followed by a block containing multiple type name pairs, where a block is delimited by an opening { and a closing }. The attributes are rendered inside the entity boxes. For example:",
+      "code": "type name"
+    }
+  ],
+  "links": [
+    "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
+    "https://mermaid.js.org/intro/syntax-reference.html",
+    "https://mermaid.js.org/syntax/flowchart.html",
+    "https://mermaid.js.org/syntax/sequenceDiagram.html",
+    "https://mermaid.js.org/syntax/classDiagram.html",
+    "https://mermaid.js.org/syntax/stateDiagram.html",
+    "https://mermaid.js.org/syntax/userJourney.html",
+    "https://mermaid.js.org/syntax/gantt.html",
+    "https://mermaid.js.org/syntax/pie.html",
+    "https://mermaid.js.org/syntax/quadrantChart.html",
+    "https://mermaid.js.org/syntax/requirementDiagram.html",
+    "https://mermaid.js.org/syntax/gitgraph.html",
+    "https://mermaid.js.org/syntax/c4.html",
+    "https://mermaid.js.org/syntax/mindmap.html",
+    "https://mermaid.js.org/syntax/timeline.html",
+    "https://mermaid.js.org/syntax/zenuml.html",
+    "https://mermaid.js.org/syntax/sankey.html",
+    "https://mermaid.js.org/syntax/xyChart.html",
+    "https://mermaid.js.org/syntax/block.html",
+    "https://mermaid.js.org/syntax/packet.html",
+    "https://mermaid.js.org/syntax/kanban.html",
+    "https://mermaid.js.org/syntax/architecture.html",
+    "https://mermaid.js.org/syntax/radar.html",
+    "https://mermaid.js.org/syntax/treemap.html",
+    "https://mermaid.js.org/syntax/examples.html"
+  ]
+}

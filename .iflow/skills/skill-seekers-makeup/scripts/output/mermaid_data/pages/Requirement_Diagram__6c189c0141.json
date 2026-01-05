@@ -1,0 +1,191 @@
+{
+  "url": "https://mermaid.js.org/syntax/requirementDiagram.html",
+  "title": "Requirement Diagram ​",
+  "content": "A Requirement diagram provides a visualization for requirements and their connections, to each other and other documented elements. The modeling specs follow those defined by SysML v1.6.\n\nRendering requirements is straightforward.\n\nThere are three types of components to a requirement diagram: requirement, element, and relationship.\n\nThe grammar for defining each is defined below. Words denoted in angle brackets, such as <word>, are enumerated keywords that have options elaborated in a table. user_defined_... is use in any place where user input is expected.\n\nAn important note on user text: all input can be surrounded in quotes or not. For example, both id: \"here is an example\" and id: here is an example are both valid. However, users must be careful with unquoted input. The parser will fail if another keyword is detected.\n\nA requirement definition contains a requirement type, name, id, text, risk, and verification method. The syntax follows:\n\nType, risk, and method are enumerations defined in SysML.\n\nAn element definition contains an element name, type, and document reference. These three are all user defined. The element feature is intended to be lightweight but allow requirements to be connected to portions of other documents.\n\nIn places where user defined text is possible (like names, requirement text, element docref, etc.), you can:\n\nRelationships are comprised of a source node, destination node, and relationship type.\n\nEach follows the definition format of\n\n\"name of source\" and \"name of destination\" should be names of requirement or element nodes defined elsewhere.\n\nA relationship type can be one of contains, copies, derives, satisfies, verifies, refines, or traces.\n\nEach relationship is labeled in the diagram.\n\nThis example uses all features of the diagram.\n\nThe diagram can be rendered in different directions using the direction statement. Valid values are:\n\nRequirements and elements can be styled using direct styling or classes. As a rule of thumb, when applying styles or classes, it accepts a list of requirement or element names and a list of class names allowing multiple assignments at a time (The only exception is the shorthand syntax ::: which can assign multiple classes but only to one requirement or element at a time).\n\nUse the style keyword to apply CSS styles directly:\n\nDefine reusable styles using classDef:\n\nIf a class is named default it will be applied to all nodes. Specific styles and classes should be defined afterwards to override the applied default styling.\n\nClasses can be applied in two ways:",
+  "headings": [
+    {
+      "level": "h1",
+      "text": "Requirement Diagram ​",
+      "id": "requirement-diagram"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Syntax ​",
+      "id": "syntax"
+    },
+    {
+      "level": "h3",
+      "text": "Requirement ​",
+      "id": "requirement"
+    },
+    {
+      "level": "h3",
+      "text": "Element ​",
+      "id": "element"
+    },
+    {
+      "level": "h3",
+      "text": "Markdown Formatting ​",
+      "id": "markdown-formatting"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Relationship ​",
+      "id": "relationship"
+    },
+    {
+      "level": "h2",
+      "text": "Larger Example ​",
+      "id": "larger-example"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Direction ​",
+      "id": "direction"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Styling ​",
+      "id": "styling"
+    },
+    {
+      "level": "h3",
+      "text": "Direct Styling ​",
+      "id": "direct-styling"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Class Definitions ​",
+      "id": "class-definitions"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Default class ​",
+      "id": "default-class"
+    },
+    {
+      "level": "h3",
+      "text": "Applying Classes ​",
+      "id": "applying-classes"
+    },
+    {
+      "level": "h3",
+      "text": "Combined Example ​",
+      "id": "combined-example"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    }
+  ],
+  "code_samples": [
+    {
+      "code": "<type> user_defined_name {\n    id: user_defined_id\n    text: user_defined text\n    risk: <risk>\n    verifymethod: <method>\n}",
+      "language": "css"
+    },
+    {
+      "code": "element user_defined_name {\n    type: user_defined_type\n    docref: user_defined_ref\n}",
+      "language": "css"
+    },
+    {
+      "code": "{name of source} - <type> -> {name of destination}",
+      "language": "json"
+    },
+    {
+      "code": "{name of destination} <- <type> - {name of source}",
+      "language": "r"
+    },
+    {
+      "code": "classDef default fill:#f9f,stroke:#333,stroke-width:4px;",
+      "language": "json"
+    },
+    {
+      "code": "class test_req,test_entity important",
+      "language": "php"
+    },
+    {
+      "code": "requirement test_req:::important {\n    id: 1\n    text: class styling example\n    risk: low\n    verifymethod: test\n}",
+      "language": "php"
+    },
+    {
+      "code": "element test_elem {\n}\n\ntest_elem:::myClass",
+      "language": "yaml"
+    }
+  ],
+  "patterns": [
+    {
+      "description": "Requirement Diagram ​A Requirement diagram provides a visualization for requirements and their connections, to each other and other documented elements. The modeling specs follow those defined by SysML v1.6.Rendering requirements is straightforward.Code:mermaidCtrl + Enter|Run ▶Syntax ​There are three types of components to a requirement diagram: requirement, element, and relationship.The grammar for defining each is defined below. Words denoted in angle brackets, such as <word>, are enumerated keywords that have options elaborated in a table. user_defined_... is use in any place where user input is expected.An important note on user text: all input can be surrounded in quotes or not. For example, both id: \"here is an example\" and id: here is an example are both valid. However, users must be careful with unquoted input. The parser will fail if another keyword is detected.Requirement ​A requirement definition contains a requirement type, name, id, text, risk, and verification method. The syntax follows:<type> user_defined_name { id: user_defined_id text: user_defined text risk: <risk> verifymethod: <method> }Type, risk, and method are enumerations defined in SysML.KeywordOptionsTyperequirement, functionalRequirement, interfaceRequirement, performanceRequirement, physicalRequirement, designConstraintRiskLow, Medium, HighVerificationMethodAnalysis, Inspection, Test, DemonstrationElement ​An element definition contains an element name, type, and document reference. These three are all user defined. The element feature is intended to be lightweight but allow requirements to be connected to portions of other documents.element user_defined_name { type: user_defined_type docref: user_defined_ref }Markdown Formatting ​In places where user defined text is possible (like names, requirement text, element docref, etc.), you can:Surround the text in quotes: \"example text\"Use markdown formatting inside quotes: \"**bold text** and *italics*\"Example:Code:mermaidCtrl + Enter|Run ▶Relationship ​Relationships are comprised of a source node, destination node, and relationship type.Each follows the definition format of{name of source} - <type> -> {name of destination}or{name of destination} <- <type> - {name of source}\"name of source\" and \"name of destination\" should be names of requirement or element nodes defined elsewhere.A relationship type can be one of contains, copies, derives, satisfies, verifies, refines, or traces.Each relationship is labeled in the diagram.Larger Example ​This example uses all features of the diagram.Code:mermaidCtrl + Enter|Run ▶Direction ​The diagram can be rendered in different directions using the direction statement. Valid values are:TB - Top to Bottom (default)BT - Bottom to TopLR - Left to RightRL - Right to LeftExample:Code:mermaidCtrl + Enter|Run ▶Styling ​Requirements and elements can be styled using direct styling or classes. As a rule of thumb, when applying styles or classes, it accepts a list of requirement or element names and a list of class names allowing multiple assignments at a time (The only exception is the shorthand syntax ::: which can assign multiple classes but only to one requirement or element at a time).Direct Styling ​Use the style keyword to apply CSS styles directly:Code:mermaidCtrl + Enter|Run ▶Class Definitions ​Define reusable styles using classDef:Code:mermaidCtrl + Enter|Run ▶Default class ​If a class is named default it will be applied to all nodes. Specific styles and classes should be defined afterwards to override the applied default styling.classDef default fill:#f9f,stroke:#333,stroke-width:4px;Applying Classes ​Classes can be applied in two ways:Using the class keyword:class test_req,test_entity importantUsing the shorthand syntax with ::: either during the definition or afterwards:requirement test_req:::important { id: 1 text: class styling example risk: low verifymethod: test }element test_elem { } test_elem:::myClassCombined Example ​Code:mermaidCtrl + Enter|Run ▶",
+      "code": ""
+    },
+    {
+      "description": "Requirement Diagram ​A Requirement diagram provides a visualization for requirements and their connections, to each other and other documented elements. The modeling specs follow those defined by SysML v1.6.Rendering requirements is straightforward.Code:mermaidCtrl + Enter|Run ▶Syntax ​There are three types of components to a requirement diagram: requirement, element, and relationship.The grammar for defining each is defined below. Words denoted in angle brackets, such as <word>, are enumerated keywords that have options elaborated in a table. user_defined_... is use in any place where user input is expected.An important note on user text: all input can be surrounded in quotes or not. For example, both id: \"here is an example\" and id: here is an example are both valid. However, users must be careful with unquoted input. The parser will fail if another keyword is detected.Requirement ​A requirement definition contains a requirement type, name, id, text, risk, and verification method. The syntax follows:<type> user_defined_name { id: user_defined_id text: user_defined text risk: <risk> verifymethod: <method> }Type, risk, and method are enumerations defined in SysML.KeywordOptionsTyperequirement, functionalRequirement, interfaceRequirement, performanceRequirement, physicalRequirement, designConstraintRiskLow, Medium, HighVerificationMethodAnalysis, Inspection, Test, DemonstrationElement ​An element definition contains an element name, type, and document reference. These three are all user defined. The element feature is intended to be lightweight but allow requirements to be connected to portions of other documents.element user_defined_name { type: user_defined_type docref: user_defined_ref }Markdown Formatting ​In places where user defined text is possible (like names, requirement text, element docref, etc.), you can:Surround the text in quotes: \"example text\"Use markdown formatting inside quotes: \"**bold text** and *italics*\"Example:Code:mermaidCtrl + Enter|Run ▶Relationship ​Relationships are comprised of a source node, destination node, and relationship type.Each follows the definition format of{name of source} - <type> -> {name of destination}or{name of destination} <- <type> - {name of source}\"name of source\" and \"name of destination\" should be names of requirement or element nodes defined elsewhere.A relationship type can be one of contains, copies, derives, satisfies, verifies, refines, or traces.Each relationship is labeled in the diagram.Larger Example ​This example uses all features of the diagram.Code:mermaidCtrl + Enter|Run ▶Direction ​The diagram can be rendered in different directions using the direction statement. Valid values are:TB - Top to Bottom (default)BT - Bottom to TopLR - Left to RightRL - Right to LeftExample:Code:mermaidCtrl + Enter|Run ▶Styling ​Requirements and elements can be styled using direct styling or classes. As a rule of thumb, when applying styles or classes, it accepts a list of requirement or element names and a list of class names allowing multiple assignments at a time (The only exception is the shorthand syntax ::: which can assign multiple classes but only to one requirement or element at a time).Direct Styling ​Use the style keyword to apply CSS styles directly:Code:mermaidCtrl + Enter|Run ▶Class Definitions ​Define reusable styles using classDef:Code:mermaidCtrl + Enter|Run ▶Default class ​If a class is named default it will be applied to all nodes. Specific styles and classes should be defined afterwards to override the applied default styling.classDef default fill:#f9f,stroke:#333,stroke-width:4px;Applying Classes ​Classes can be applied in two ways:Using the class keyword:class test_req,test_entity importantUsing the shorthand syntax with ::: either during the definition or afterwards:requirement test_req:::important { id: 1 text: class styling example risk: low verifymethod: test }element test_elem { } test_elem:::myClassCombined Example ​Code:mermaidCtrl + Enter|Run ▶",
+      "code": ""
+    },
+    {
+      "description": "Example:",
+      "code": ""
+    },
+    {
+      "description": "Example:",
+      "code": ""
+    }
+  ],
+  "links": [
+    "https://mermaid.js.org/syntax/requirementDiagram.html",
+    "https://mermaid.js.org/intro/syntax-reference.html",
+    "https://mermaid.js.org/syntax/flowchart.html",
+    "https://mermaid.js.org/syntax/sequenceDiagram.html",
+    "https://mermaid.js.org/syntax/classDiagram.html",
+    "https://mermaid.js.org/syntax/stateDiagram.html",
+    "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
+    "https://mermaid.js.org/syntax/userJourney.html",
+    "https://mermaid.js.org/syntax/gantt.html",
+    "https://mermaid.js.org/syntax/pie.html",
+    "https://mermaid.js.org/syntax/quadrantChart.html",
+    "https://mermaid.js.org/syntax/gitgraph.html",
+    "https://mermaid.js.org/syntax/c4.html",
+    "https://mermaid.js.org/syntax/mindmap.html",
+    "https://mermaid.js.org/syntax/timeline.html",
+    "https://mermaid.js.org/syntax/zenuml.html",
+    "https://mermaid.js.org/syntax/sankey.html",
+    "https://mermaid.js.org/syntax/xyChart.html",
+    "https://mermaid.js.org/syntax/block.html",
+    "https://mermaid.js.org/syntax/packet.html",
+    "https://mermaid.js.org/syntax/kanban.html",
+    "https://mermaid.js.org/syntax/architecture.html",
+    "https://mermaid.js.org/syntax/radar.html",
+    "https://mermaid.js.org/syntax/treemap.html",
+    "https://mermaid.js.org/syntax/examples.html"
+  ]
+}

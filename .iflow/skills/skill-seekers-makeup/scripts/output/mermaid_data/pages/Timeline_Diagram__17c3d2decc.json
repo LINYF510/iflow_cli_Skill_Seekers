@@ -1,0 +1,205 @@
+{
+  "url": "https://mermaid.js.org/syntax/timeline.html",
+  "title": "Timeline Diagram ​",
+  "content": "Timeline: This is an experimental diagram for now. The syntax and properties can change in future releases. The syntax is stable except for the icon integration which is the experimental part.\n\n\"A timeline is a type of diagram used to illustrate a chronology of events, dates, or periods of time. It is usually presented graphically to indicate the passing of time, and it is usually organized chronologically. A basic timeline presents a list of events in chronological order, usually using dates as markers. A timeline can also be used to show the relationship between events, such as the relationship between the events of a person's life\" (Wikipedia).\n\nThe syntax for creating Timeline diagram is simple. You always start with the timeline keyword to let mermaid know that you want to create a timeline diagram.\n\nAfter that there is a possibility to add a title to the timeline. This is done by adding a line with the keyword title followed by the title text.\n\nThen you add the timeline data, where you always start with a time period, followed by a colon and then the text for the event. Optionally you can add a second colon and then the text for the event. So, you can have one or more events per time period.\n\nNOTE: Both time period and event are simple text, and not limited to numbers.\n\nLet us look at the syntax for the example above.\n\nIn this way we can use a text outline to generate a timeline diagram. The sequence of time period and events is important, as it will be used to draw the timeline. The first time period will be placed at the left side of the timeline, and the last time period will be placed at the right side of the timeline.\n\nSimilarly, the first event will be placed at the top for that specific time period, and the last event will be placed at the bottom.\n\nYou can group time periods in sections/ages. This is done by adding a line with the keyword section followed by the section name.\n\nAll subsequent time periods will be placed in this section until a new section is defined.\n\nIf no section is defined, all time periods will be placed in the default section.\n\nLet us look at an example, where we have grouped the time periods in sections.\n\nAs you can see, the time periods are placed in the sections, and the sections are placed in the order they are defined.\n\nAll time periods and events under a given section follow a similar color scheme. This is done to make it easier to see the relationship between time periods and events.\n\nBy default, the text for time-periods and events will be wrapped if it is too long. This is done to avoid that the text is drawn outside the diagram.\n\nYou can also use <br> to force a line break.\n\nLet us look at another example, where we have a long time period, and a long event.\n\nAs explained earlier, each section has a color scheme, and each time period and event under a section follow the similar color scheme.\n\nHowever, if there is no section defined, then we have two possibilities:\n\nNOTE: that there are no sections defined, and each time period and its corresponding events will have its own color scheme.\n\nYou will need to add this option either via mermaid.initialize function or directives.\n\nlet us look at same example, where we have disabled the multiColor option.\n\nYou can customize the color scheme using the cScale0 to cScale11 theme variables, which will change the background colors. Mermaid allows you to set unique colors for up-to 12 sections, where cScale0 variable will drive the value of the first section or time-period, cScale1 will drive the value of the second section and so on. In case you have more than 12 sections, the color scheme will start to repeat.\n\nIf you also want to change the foreground color of a section, you can do so use theme variables corresponding cScaleLabel0 to cScaleLabel11 variables.\n\nNOTE: Default values for these theme variables are picked from the selected theme. If you want to override the default values, you can use the initialize call to add your custom theme variable values.\n\nNow let's override the default values for the cScale0 to cScale2 variables:\n\nSee how the colors are changed to the values specified in the theme variables.\n\nMermaid supports a bunch of pre-defined themes which you can use to find the right one for you. PS: you can actually override an existing theme's variable to get your own custom theme going. Learn more about theming your diagram.\n\nThe following are the different pre-defined theme options:\n\nNOTE: To change theme you can either use the initialize call or directives. Learn more about directives Let's put them to use, and see how our sample diagram looks in different themes:\n\nTimeline uses experimental lazy loading & async rendering features which could change in the future.The lazy loading is important in order to be able to add additional diagrams going forward.\n\nYou can use this method to add mermaid including the timeline diagram to a web page:\n\nYou can also refer the implementation in the live editor to see how the async loading is done.",
+  "headings": [
+    {
+      "level": "h1",
+      "text": "Timeline Diagram ​",
+      "id": "timeline-diagram"
+    },
+    {
+      "level": "h3",
+      "text": "An example of a timeline ​",
+      "id": "an-example-of-a-timeline"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Syntax ​",
+      "id": "syntax"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Grouping of time periods in sections/ages ​",
+      "id": "grouping-of-time-periods-in-sections-ages"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Wrapping of text for long time-periods or events ​",
+      "id": "wrapping-of-text-for-long-time-periods-or-events"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Styling of time periods and events ​",
+      "id": "styling-of-time-periods-and-events"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Customizing Color scheme ​",
+      "id": "customizing-color-scheme"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Themes ​",
+      "id": "themes"
+    },
+    {
+      "level": "h3",
+      "text": "Base Theme ​",
+      "id": "base-theme"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Forest Theme ​",
+      "id": "forest-theme"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Dark Theme ​",
+      "id": "dark-theme"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Default Theme ​",
+      "id": "default-theme"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Neutral Theme ​",
+      "id": "neutral-theme"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Integrating with your library/website ​",
+      "id": "integrating-with-your-library-website"
+    }
+  ],
+  "code_samples": [
+    {
+      "code": "{time period} : {event}",
+      "language": "json"
+    },
+    {
+      "code": "{time period} : {event} : {event}",
+      "language": "json"
+    },
+    {
+      "code": "{time period} : {event}\n              : {event}\n              : {event}",
+      "language": "json"
+    },
+    {
+      "code": "mermaid.initialize({\n        theme: 'base',\n        startOnLoad: true,\n        logLevel: 0,\n        timeline: {\n          disableMulticolor: false,\n        },\n        ...\n        ...",
+      "language": "css"
+    },
+    {
+      "code": "<script type=\"module\">\n  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';\n</script>",
+      "language": "jsx"
+    }
+  ],
+  "patterns": [
+    {
+      "description": "Timeline Diagram ​Timeline: This is an experimental diagram for now. The syntax and properties can change in future releases. The syntax is stable except for the icon integration which is the experimental part.\"A timeline is a type of diagram used to illustrate a chronology of events, dates, or periods of time. It is usually presented graphically to indicate the passing of time, and it is usually organized chronologically. A basic timeline presents a list of events in chronological order, usually using dates as markers. A timeline can also be used to show the relationship between events, such as the relationship between the events of a person's life\" (Wikipedia).An example of a timeline ​Code:mermaidCtrl + Enter|Run ▶Syntax ​The syntax for creating Timeline diagram is simple. You always start with the timeline keyword to let mermaid know that you want to create a timeline diagram.After that there is a possibility to add a title to the timeline. This is done by adding a line with the keyword title followed by the title text.Then you add the timeline data, where you always start with a time period, followed by a colon and then the text for the event. Optionally you can add a second colon and then the text for the event. So, you can have one or more events per time period.json{time period} : {event}orjson{time period} : {event} : {event}orjson{time period} : {event} : {event} : {event}NOTE: Both time period and event are simple text, and not limited to numbers.Let us look at the syntax for the example above.Code:mermaidCtrl + Enter|Run ▶In this way we can use a text outline to generate a timeline diagram. The sequence of time period and events is important, as it will be used to draw the timeline. The first time period will be placed at the left side of the timeline, and the last time period will be placed at the right side of the timeline.Similarly, the first event will be placed at the top for that specific time period, and the last event will be placed at the bottom.Grouping of time periods in sections/ages ​You can group time periods in sections/ages. This is done by adding a line with the keyword section followed by the section name.All subsequent time periods will be placed in this section until a new section is defined.If no section is defined, all time periods will be placed in the default section.Let us look at an example, where we have grouped the time periods in sections.Code:mermaidCtrl + Enter|Run ▶As you can see, the time periods are placed in the sections, and the sections are placed in the order they are defined.All time periods and events under a given section follow a similar color scheme. This is done to make it easier to see the relationship between time periods and events.Wrapping of text for long time-periods or events ​By default, the text for time-periods and events will be wrapped if it is too long. This is done to avoid that the text is drawn outside the diagram.You can also use <br> to force a line break.Let us look at another example, where we have a long time period, and a long event.Code:mermaidCtrl + Enter|Run ▶Code:mermaidCtrl + Enter|Run ▶Styling of time periods and events ​As explained earlier, each section has a color scheme, and each time period and event under a section follow the similar color scheme.However, if there is no section defined, then we have two possibilities:Style time periods individually, i.e. each time period(and its corresponding events) will have its own color scheme. This is the DEFAULT behavior.Code:mermaidCtrl + Enter|Run ▶NOTE: that there are no sections defined, and each time period and its corresponding events will have its own color scheme.Disable the multiColor option using the disableMultiColor option. This will make all time periods and events follow the same color scheme.You will need to add this option either via mermaid.initialize function or directives.javascriptmermaid.initialize({ theme: 'base', startOnLoad: true, logLevel: 0, timeline: { disableMulticolor: false, }, ... ...let us look at same example, where we have disabled the multiColor option.Code:mermaidCtrl + Enter|Run ▶Customizing Color scheme ​You can customize the color scheme using the cScale0 to cScale11 theme variables, which will change the background colors. Mermaid allows you to set unique colors for up-to 12 sections, where cScale0 variable will drive the value of the first section or time-period, cScale1 will drive the value of the second section and so on. In case you have more than 12 sections, the color scheme will start to repeat.If you also want to change the foreground color of a section, you can do so use theme variables corresponding cScaleLabel0 to cScaleLabel11 variables.NOTE: Default values for these theme variables are picked from the selected theme. If you want to override the default values, you can use the initialize call to add your custom theme variable values.Example:Now let's override the default values for the cScale0 to cScale2 variables:Code:mermaidCtrl + Enter|Run ▶See how the colors are changed to the values specified in the theme variables.Themes ​Mermaid supports a bunch of pre-defined themes which you can use to find the right one for you. PS: you can actually override an existing theme's variable to get your own custom theme going. Learn more about theming your diagram.The following are the different pre-defined theme options:baseforestdarkdefaultneutralNOTE: To change theme you can either use the initialize call or directives. Learn more about directives Let's put them to use, and see how our sample diagram looks in different themes:Base Theme ​Code:mermaidCtrl + Enter|Run ▶Forest Theme ​Code:mermaidCtrl + Enter|Run ▶Dark Theme ​Code:mermaidCtrl + Enter|Run ▶Default Theme ​Code:mermaidCtrl + Enter|Run ▶Neutral Theme ​Code:mermaidCtrl + Enter|Run ▶Integrating with your library/website ​Timeline uses experimental lazy loading & async rendering features which could change in the future.The lazy loading is important in order to be able to add additional diagrams going forward.You can use this method to add mermaid including the timeline diagram to a web page:html<script type=\"module\"> import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'; </script>You can also refer the implementation in the live editor to see how the async loading is done.",
+      "code": ""
+    },
+    {
+      "description": "Timeline Diagram ​Timeline: This is an experimental diagram for now. The syntax and properties can change in future releases. The syntax is stable except for the icon integration which is the experimental part.\"A timeline is a type of diagram used to illustrate a chronology of events, dates, or periods of time. It is usually presented graphically to indicate the passing of time, and it is usually organized chronologically. A basic timeline presents a list of events in chronological order, usually using dates as markers. A timeline can also be used to show the relationship between events, such as the relationship between the events of a person's life\" (Wikipedia).An example of a timeline ​Code:mermaidCtrl + Enter|Run ▶Syntax ​The syntax for creating Timeline diagram is simple. You always start with the timeline keyword to let mermaid know that you want to create a timeline diagram.After that there is a possibility to add a title to the timeline. This is done by adding a line with the keyword title followed by the title text.Then you add the timeline data, where you always start with a time period, followed by a colon and then the text for the event. Optionally you can add a second colon and then the text for the event. So, you can have one or more events per time period.json{time period} : {event}orjson{time period} : {event} : {event}orjson{time period} : {event} : {event} : {event}NOTE: Both time period and event are simple text, and not limited to numbers.Let us look at the syntax for the example above.Code:mermaidCtrl + Enter|Run ▶In this way we can use a text outline to generate a timeline diagram. The sequence of time period and events is important, as it will be used to draw the timeline. The first time period will be placed at the left side of the timeline, and the last time period will be placed at the right side of the timeline.Similarly, the first event will be placed at the top for that specific time period, and the last event will be placed at the bottom.Grouping of time periods in sections/ages ​You can group time periods in sections/ages. This is done by adding a line with the keyword section followed by the section name.All subsequent time periods will be placed in this section until a new section is defined.If no section is defined, all time periods will be placed in the default section.Let us look at an example, where we have grouped the time periods in sections.Code:mermaidCtrl + Enter|Run ▶As you can see, the time periods are placed in the sections, and the sections are placed in the order they are defined.All time periods and events under a given section follow a similar color scheme. This is done to make it easier to see the relationship between time periods and events.Wrapping of text for long time-periods or events ​By default, the text for time-periods and events will be wrapped if it is too long. This is done to avoid that the text is drawn outside the diagram.You can also use <br> to force a line break.Let us look at another example, where we have a long time period, and a long event.Code:mermaidCtrl + Enter|Run ▶Code:mermaidCtrl + Enter|Run ▶Styling of time periods and events ​As explained earlier, each section has a color scheme, and each time period and event under a section follow the similar color scheme.However, if there is no section defined, then we have two possibilities:Style time periods individually, i.e. each time period(and its corresponding events) will have its own color scheme. This is the DEFAULT behavior.Code:mermaidCtrl + Enter|Run ▶NOTE: that there are no sections defined, and each time period and its corresponding events will have its own color scheme.Disable the multiColor option using the disableMultiColor option. This will make all time periods and events follow the same color scheme.You will need to add this option either via mermaid.initialize function or directives.javascriptmermaid.initialize({ theme: 'base', startOnLoad: true, logLevel: 0, timeline: { disableMulticolor: false, }, ... ...let us look at same example, where we have disabled the multiColor option.Code:mermaidCtrl + Enter|Run ▶Customizing Color scheme ​You can customize the color scheme using the cScale0 to cScale11 theme variables, which will change the background colors. Mermaid allows you to set unique colors for up-to 12 sections, where cScale0 variable will drive the value of the first section or time-period, cScale1 will drive the value of the second section and so on. In case you have more than 12 sections, the color scheme will start to repeat.If you also want to change the foreground color of a section, you can do so use theme variables corresponding cScaleLabel0 to cScaleLabel11 variables.NOTE: Default values for these theme variables are picked from the selected theme. If you want to override the default values, you can use the initialize call to add your custom theme variable values.Example:Now let's override the default values for the cScale0 to cScale2 variables:Code:mermaidCtrl + Enter|Run ▶See how the colors are changed to the values specified in the theme variables.Themes ​Mermaid supports a bunch of pre-defined themes which you can use to find the right one for you. PS: you can actually override an existing theme's variable to get your own custom theme going. Learn more about theming your diagram.The following are the different pre-defined theme options:baseforestdarkdefaultneutralNOTE: To change theme you can either use the initialize call or directives. Learn more about directives Let's put them to use, and see how our sample diagram looks in different themes:Base Theme ​Code:mermaidCtrl + Enter|Run ▶Forest Theme ​Code:mermaidCtrl + Enter|Run ▶Dark Theme ​Code:mermaidCtrl + Enter|Run ▶Default Theme ​Code:mermaidCtrl + Enter|Run ▶Neutral Theme ​Code:mermaidCtrl + Enter|Run ▶Integrating with your library/website ​Timeline uses experimental lazy loading & async rendering features which could change in the future.The lazy loading is important in order to be able to add additional diagrams going forward.You can use this method to add mermaid including the timeline diagram to a web page:html<script type=\"module\"> import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'; </script>You can also refer the implementation in the live editor to see how the async loading is done.",
+      "code": ""
+    },
+    {
+      "description": "Example:",
+      "code": "cScale0"
+    }
+  ],
+  "links": [
+    "https://mermaid.js.org/syntax/timeline.html",
+    "https://mermaid.js.org/intro/syntax-reference.html",
+    "https://mermaid.js.org/syntax/flowchart.html",
+    "https://mermaid.js.org/syntax/sequenceDiagram.html",
+    "https://mermaid.js.org/syntax/classDiagram.html",
+    "https://mermaid.js.org/syntax/stateDiagram.html",
+    "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
+    "https://mermaid.js.org/syntax/userJourney.html",
+    "https://mermaid.js.org/syntax/gantt.html",
+    "https://mermaid.js.org/syntax/pie.html",
+    "https://mermaid.js.org/syntax/quadrantChart.html",
+    "https://mermaid.js.org/syntax/requirementDiagram.html",
+    "https://mermaid.js.org/syntax/gitgraph.html",
+    "https://mermaid.js.org/syntax/c4.html",
+    "https://mermaid.js.org/syntax/mindmap.html",
+    "https://mermaid.js.org/syntax/zenuml.html",
+    "https://mermaid.js.org/syntax/sankey.html",
+    "https://mermaid.js.org/syntax/xyChart.html",
+    "https://mermaid.js.org/syntax/block.html",
+    "https://mermaid.js.org/syntax/packet.html",
+    "https://mermaid.js.org/syntax/kanban.html",
+    "https://mermaid.js.org/syntax/architecture.html",
+    "https://mermaid.js.org/syntax/radar.html",
+    "https://mermaid.js.org/syntax/treemap.html",
+    "https://mermaid.js.org/syntax/examples.html"
+  ]
+}

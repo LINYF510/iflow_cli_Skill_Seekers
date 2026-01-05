@@ -1,0 +1,411 @@
+{
+  "url": "https://mermaid.js.org/syntax/classDiagram.html",
+  "title": "Class diagrams ​",
+  "content": "\"In software engineering, a class diagram in the Unified Modeling Language (UML) is a type of static structure diagram that describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects.\"\n\nThe class diagram is the main building block of object-oriented modeling. It is used for general conceptual modeling of the structure of the application, and for detailed modeling to translate the models into programming code. Class diagrams can also be used for data modeling. The classes in a class diagram represent both the main elements, interactions in the application, and the classes to be programmed.\n\nMermaid can render class diagrams.\n\nUML provides mechanisms to represent class members, such as attributes and methods, and additional information about them. A single instance of a class in the diagram contains three compartments:\n\nThere are two ways to define a class:\n\nNaming convention: a class name should be composed only of alphanumeric characters (including unicode), underscores, and dashes (-).\n\nIn case you need to provide a label for a class, you can use the following syntax:\n\nYou can also use backticks to escape special characters in the label:\n\nUML provides mechanisms to represent class members such as attributes and methods, as well as additional information about them.\n\nMermaid distinguishes between attributes and functions/methods based on if the parenthesis () are present or not. The ones with () are treated as functions/methods, and all others as attributes.\n\nThere are two ways to define the members of a class, and regardless of whichever syntax is used to define the members, the output will still be same. The two different ways are :\n\nOptionally you can end a method/function definition with the data type that will be returned (note: there must be a space between the final ) and the return type). An example:\n\nGenerics can be represented as part of a class definition, and for class members/return types. In order to denote an item as generic, you enclose that type within ~ (tilde). Nested type declarations such as List<List<int>> are supported, though generics that include a comma are currently not supported. (such as List<List<K, V>>)\n\nnote when a generic is used within a class definition, the generic type is NOT considered part of the class name. i.e.: for any syntax which required you to reference the class name, you need to drop the type part of the definition. This also means that mermaid does not currently support having two classes with the same name, but different generic types.\n\nTo describe the visibility (or encapsulation) of an attribute or method/function that is a part of a class (i.e. a class member), optional notation may be placed before that members' name:\n\nnote you can also include additional classifiers to a method definition by adding the following notation to the end of the method, i.e.: after the () or after the return type:\n\nnote you can also include additional classifiers to a field definition by adding the following notation to the very end:\n\nA relationship is a general term covering the specific types of logical connections found on class and object diagrams.\n\nThere are eight different types of relations defined for classes under UML which are currently supported:\n\nWe can use the labels to describe the nature of the relation between two classes. Also, arrowheads can be used in the opposite direction as well:\n\nIt is possible to add label text to a relation:\n\nRelations can logically represent an N:M association:\n\nWhere Relation Type can be one of:\n\nAnd Link can be one of:\n\nClasses can also be given a special relation type that defines a lollipop interface on the class. A lollipop interface is defined using the following syntax:\n\nThe interface (bar) with the lollipop connects to the class (foo).\n\nNote: Each interface that is defined is unique and is meant to not be shared between classes / have multiple edges connecting to it.\n\nA namespace groups classes.\n\nMultiplicity or cardinality in class diagrams indicates the number of instances of one class that can be linked to an instance of the other class. For example, each company will have one or more employees (not zero), and each employee currently works for zero or one companies.\n\nMultiplicity notations are placed near the end of an association.\n\nThe different cardinality options are :\n\nCardinality can be easily defined by placing the text option within quotes \" before or after a given arrow. For example:\n\nIt is possible to annotate classes with markers to provide additional metadata about the class. This can give a clearer indication about its nature. Some common annotations include:\n\nAnnotations are defined within the opening << and closing >>. There are two ways to add an annotation to a class, and either way the output will be same:\n\nTip: In Mermaid class diagrams, annotations like <<interface>> can be attached in two ways:\n\nInline with the class definition (Recommended for consistency):\n\nSeparate line after the class definition:\n\nBoth methods are fully supported and produce identical diagrams. However, it is recommended to use the inline style for better readability and consistent formatting across diagrams.\n\nComments can be entered within a class diagram, which will be ignored by the parser. Comments need to be on their own line, and must be prefaced with %% (double percent signs). Any text until the next newline will be treated as a comment, including any class diagram syntax.\n\nWith class diagrams you can use the direction statement to set the direction in which the diagram will render:\n\nIt is possible to bind a click event to a node. The click can lead to either a javascript callback or to a link which will be opened in a new browser tab. Note: This functionality is disabled when using securityLevel='strict' and enabled when using securityLevel='loose'.\n\nYou would define these actions on a separate line after all classes have been declared.\n\nIt is possible to add notes on the diagram using note \"line1\\nline2\". A note can be added for a specific class using note for <CLASS NAME> \"line1\\nline2\".\n\nSuccess The tooltip functionality and the ability to link to urls are available from version 0.5.2.\n\nBeginner's tip—a full example using interactive links in an HTML page:\n\nIt is possible to apply specific styles such as a thicker border or a different background color to an individual node using the style keyword.\n\nNote that notes and namespaces cannot be styled individually but do support themes.\n\nMore convenient than defining the style every time is to define a class of styles and attach this class to the nodes that should have a different look.\n\nA class definition looks like the example below:\n\nAlso, it is possible to define style to multiple classes in one statement:\n\nAttachment of a class to a node is done as per below:\n\nIt is also possible to attach a class to a list of nodes in one statement:\n\nA shorter form of adding a class is to attach the classname to the node using the ::: operator:\n\nIf a class is named default it will be applied to all nodes. Specific styles and classes should be defined afterwards to override the applied default styling.\n\nIt is also possible to predefine classes in CSS styles that can be applied from the graph definition as in the example below:\n\ncssClasses cannot be added using this shorthand method at the same time as a relation statement.\n\nIt is possible to hide the empty members box of a class node.\n\nThis is done by changing the hideEmptyMembersBox value of the class diagram configuration. For more information on how to edit the Mermaid configuration see the configuration page.",
+  "headings": [
+    {
+      "level": "h1",
+      "text": "Class diagrams ​",
+      "id": "class-diagrams"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Syntax ​",
+      "id": "syntax"
+    },
+    {
+      "level": "h3",
+      "text": "Class ​",
+      "id": "class"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Define a class ​",
+      "id": "define-a-class"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Class labels ​",
+      "id": "class-labels"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Defining Members of a class ​",
+      "id": "defining-members-of-a-class"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h4",
+      "text": "Return Type ​",
+      "id": "return-type"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h4",
+      "text": "Generic Types ​",
+      "id": "generic-types"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h4",
+      "text": "Visibility ​",
+      "id": "visibility"
+    },
+    {
+      "level": "h2",
+      "text": "Defining Relationship ​",
+      "id": "defining-relationship"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Labels on Relations ​",
+      "id": "labels-on-relations"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Two-way relations ​",
+      "id": "two-way-relations"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Lollipop Interfaces ​",
+      "id": "lollipop-interfaces"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Define Namespace ​",
+      "id": "define-namespace"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Cardinality / Multiplicity on relations ​",
+      "id": "cardinality-multiplicity-on-relations"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Annotations on classes ​",
+      "id": "annotations-on-classes"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Comments ​",
+      "id": "comments"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Setting the direction of the diagram ​",
+      "id": "setting-the-direction-of-the-diagram"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Interaction ​",
+      "id": "interaction"
+    },
+    {
+      "level": "h2",
+      "text": "Notes ​",
+      "id": "notes"
+    },
+    {
+      "level": "h3",
+      "text": "Examples ​",
+      "id": "examples"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Styling ​",
+      "id": "styling"
+    },
+    {
+      "level": "h3",
+      "text": "Styling a node ​",
+      "id": "styling-a-node"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h4",
+      "text": "Classes ​",
+      "id": "classes"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "Default class ​",
+      "id": "default-class"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h3",
+      "text": "CSS Classes ​",
+      "id": "css-classes"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    },
+    {
+      "level": "h2",
+      "text": "Configuration ​",
+      "id": "configuration"
+    },
+    {
+      "level": "h3",
+      "text": "Members Box ​",
+      "id": "members-box"
+    },
+    {
+      "level": "h5",
+      "text": "Code:",
+      "id": ""
+    }
+  ],
+  "code_samples": [
+    {
+      "code": "[classA][Arrow][ClassB]",
+      "language": "json"
+    },
+    {
+      "code": "[classA][Arrow][ClassB]:LabelText",
+      "language": "json"
+    },
+    {
+      "code": "[Relation Type][Link][Relation Type]",
+      "language": "json"
+    },
+    {
+      "code": "[classA] \"cardinality1\" [Arrow] \"cardinality2\" [ClassB]:LabelText",
+      "language": "json"
+    },
+    {
+      "code": "action className \"reference\" \"tooltip\"\nclick className call callback() \"tooltip\"\nclick className href \"url\" \"tooltip\"",
+      "language": "unknown"
+    },
+    {
+      "code": "<script>\n  const callbackFunction = function () {\n    alert('A callback was triggered');\n  };\n</script>",
+      "language": "typescript"
+    },
+    {
+      "code": "<body>\n  <pre class=\"mermaid\">\n    classDiagram\n    Animal <|-- Duck\n    Animal <|-- Fish\n    Animal <|-- Zebra\n    Animal : +int age\n    Animal : +String gender\n    Animal: +isMammal()\n    Animal: +mate()\n    class Duck{\n      +String beakColor\n      +swim()\n      +quack()\n      }\n    class Fish{\n      -int sizeInFeet\n      -canEat()\n      }\n    class Zebra{\n      +bool is_wild\n      +run()\n      }\n\n      callback Duck \"callback\" \"Tooltip\"\n      link Zebra \"https://www.github.com\" \"This is a link\"\n  </pre>\n\n  <script>\n    const callback = function () {\n      alert('A callback was triggered');\n    };\n    const config = {\n      startOnLoad: true,\n      securityLevel: 'loose',\n    };\n    mermaid.initialize(config);\n  </script>\n</body>",
+      "language": "jsx"
+    },
+    {
+      "code": "classDef className fill:#f9f,stroke:#333,stroke-width:4px;",
+      "language": "json"
+    },
+    {
+      "code": "classDef firstClassName,secondClassName font-size:12pt;",
+      "language": "json"
+    },
+    {
+      "code": "cssClass \"nodeId1\" className;",
+      "language": "unknown"
+    },
+    {
+      "code": "cssClass \"nodeId1,nodeId2\" className;",
+      "language": "unknown"
+    },
+    {
+      "code": "classDef default fill:#f9f,stroke:#333,stroke-width:4px;",
+      "language": "json"
+    },
+    {
+      "code": "<style>\n  .styleClass > * > g {\n    fill: #ff0000;\n    stroke: #ffff00;\n    stroke-width: 4px;\n  }\n</style>",
+      "language": "css"
+    }
+  ],
+  "patterns": [
+    {
+      "description": "Class diagrams ​\"In software engineering, a class diagram in the Unified Modeling Language (UML) is a type of static structure diagram that describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects.\"-WikipediaThe class diagram is the main building block of object-oriented modeling. It is used for general conceptual modeling of the structure of the application, and for detailed modeling to translate the models into programming code. Class diagrams can also be used for data modeling. The classes in a class diagram represent both the main elements, interactions in the application, and the classes to be programmed.Mermaid can render class diagrams.Code:mermaidCtrl + Enter|Run ▶Syntax ​Class ​UML provides mechanisms to represent class members, such as attributes and methods, and additional information about them. A single instance of a class in the diagram contains three compartments:The top compartment contains the name of the class. It is printed in bold and centered, and the first letter is capitalized. It may also contain optional annotation text describing the nature of the class.The middle compartment contains the attributes of the class. They are left-aligned and the first letter is lowercase.The bottom compartment contains the operations the class can execute. They are also left-aligned and the first letter is lowercase.Code:mermaidCtrl + Enter|Run ▶Define a class ​There are two ways to define a class:Explicitly using keyword class like class Animal which would define the Animal class.Via a relationship which defines two classes at a time along with their relationship. For instance, Vehicle <|-- Car.Code:mermaidCtrl + Enter|Run ▶Naming convention: a class name should be composed only of alphanumeric characters (including unicode), underscores, and dashes (-).Class labels ​In case you need to provide a label for a class, you can use the following syntax:Code:mermaidCtrl + Enter|Run ▶You can also use backticks to escape special characters in the label:Code:mermaidCtrl + Enter|Run ▶Defining Members of a class ​UML provides mechanisms to represent class members such as attributes and methods, as well as additional information about them.Mermaid distinguishes between attributes and functions/methods based on if the parenthesis () are present or not. The ones with () are treated as functions/methods, and all others as attributes.There are two ways to define the members of a class, and regardless of whichever syntax is used to define the members, the output will still be same. The two different ways are :Associate a member of a class using : (colon) followed by member name, useful to define one member at a time. For example:Code:mermaidCtrl + Enter|Run ▶Associate members of a class using {} brackets, where members are grouped within curly brackets. Suitable for defining multiple members at once. For example:Code:mermaidCtrl + Enter|Run ▶Return Type ​Optionally you can end a method/function definition with the data type that will be returned (note: there must be a space between the final ) and the return type). An example:Code:mermaidCtrl + Enter|Run ▶Generic Types ​Generics can be represented as part of a class definition, and for class members/return types. In order to denote an item as generic, you enclose that type within ~ (tilde). Nested type declarations such as List<List<int>> are supported, though generics that include a comma are currently not supported. (such as List<List<K, V>>)note when a generic is used within a class definition, the generic type is NOT considered part of the class name. i.e.: for any syntax which required you to reference the class name, you need to drop the type part of the definition. This also means that mermaid does not currently support having two classes with the same name, but different generic types.Code:mermaidCtrl + Enter|Run ▶Visibility ​To describe the visibility (or encapsulation) of an attribute or method/function that is a part of a class (i.e. a class member), optional notation may be placed before that members' name:+ Public- Private# Protected~ Package/Internalnote you can also include additional classifiers to a method definition by adding the following notation to the end of the method, i.e.: after the () or after the return type:* Abstract e.g.: someAbstractMethod()* or someAbstractMethod() int*$ Static e.g.: someStaticMethod()$ or someStaticMethod() String$note you can also include additional classifiers to a field definition by adding the following notation to the very end:$ Static e.g.: String someField$Defining Relationship ​A relationship is a general term covering the specific types of logical connections found on class and object diagrams.[classA][Arrow][ClassB]There are eight different types of relations defined for classes under UML which are currently supported:TypeDescription<|--Inheritance*--Compositiono--Aggregation-->Association--Link (Solid)..>Dependency..|>Realization..Link (Dashed)Code:mermaidCtrl + Enter|Run ▶We can use the labels to describe the nature of the relation between two classes. Also, arrowheads can be used in the opposite direction as well:Code:mermaidCtrl + Enter|Run ▶Labels on Relations ​It is possible to add label text to a relation:[classA][Arrow][ClassB]:LabelTextCode:mermaidCtrl + Enter|Run ▶Two-way relations ​Relations can logically represent an N:M association:Code:mermaidCtrl + Enter|Run ▶Here is the syntax:[Relation Type][Link][Relation Type]Where Relation Type can be one of:TypeDescription<|Inheritance\\*CompositionoAggregation>Association<Association|>RealizationAnd Link can be one of:TypeDescription--Solid..DashedLollipop Interfaces ​Classes can also be given a special relation type that defines a lollipop interface on the class. A lollipop interface is defined using the following syntax:bar ()-- foofoo --() barThe interface (bar) with the lollipop connects to the class (foo).Note: Each interface that is defined is unique and is meant to not be shared between classes / have multiple edges connecting to it.Code:mermaidCtrl + Enter|Run ▶Code:mermaidCtrl + Enter|Run ▶Define Namespace ​A namespace groups classes.Code:mermaidCtrl + Enter|Run ▶Cardinality / Multiplicity on relations ​Multiplicity or cardinality in class diagrams indicates the number of instances of one class that can be linked to an instance of the other class. For example, each company will have one or more employees (not zero), and each employee currently works for zero or one companies.Multiplicity notations are placed near the end of an association.The different cardinality options are :1 Only 10..1 Zero or One1..* One or more* Manyn n (where n>1)0..n zero to n (where n>1)1..n one to n (where n>1)Cardinality can be easily defined by placing the text option within quotes \" before or after a given arrow. For example:[classA] \"cardinality1\" [Arrow] \"cardinality2\" [ClassB]:LabelTextCode:mermaidCtrl + Enter|Run ▶Annotations on classes ​It is possible to annotate classes with markers to provide additional metadata about the class. This can give a clearer indication about its nature. Some common annotations include:<<Interface>> To represent an Interface class<<Abstract>> To represent an abstract class<<Service>> To represent a service class<<Enumeration>> To represent an enumAnnotations are defined within the opening << and closing >>. There are two ways to add an annotation to a class, and either way the output will be same:Tip: In Mermaid class diagrams, annotations like <<interface>> can be attached in two ways:Inline with the class definition (Recommended for consistency):Code:mermaidCtrl + Enter|Run ▶Separate line after the class definition:Code:mermaidCtrl + Enter|Run ▶Both methods are fully supported and produce identical diagrams. However, it is recommended to use the inline style for better readability and consistent formatting across diagrams.In a separate line after a class is defined:Code:mermaidCtrl + Enter|Run ▶In a nested structure along with the class definition:Code:mermaidCtrl + Enter|Run ▶Comments ​Comments can be entered within a class diagram, which will be ignored by the parser. Comments need to be on their own line, and must be prefaced with %% (double percent signs). Any text until the next newline will be treated as a comment, including any class diagram syntax.Code:mermaidCtrl + Enter|Run ▶Setting the direction of the diagram ​With class diagrams you can use the direction statement to set the direction in which the diagram will render:Code:mermaidCtrl + Enter|Run ▶Interaction ​It is possible to bind a click event to a node. The click can lead to either a javascript callback or to a link which will be opened in a new browser tab. Note: This functionality is disabled when using securityLevel='strict' and enabled when using securityLevel='loose'.You would define these actions on a separate line after all classes have been declared.action className \"reference\" \"tooltip\" click className call callback() \"tooltip\" click className href \"url\" \"tooltip\"action is either link or callback, depending on which type of interaction you want to have calledclassName is the id of the node that the action will be associated withreference is either the url link, or the function name for callback.(optional) tooltip is a string to be displayed when hovering over element (note: The styles of the tooltip are set by the class .mermaidTooltip.)note: callback function will be called with the nodeId as parameter.Notes ​It is possible to add notes on the diagram using note \"line1\\nline2\". A note can be added for a specific class using note for <CLASS NAME> \"line1\\nline2\".Examples ​Code:mermaidCtrl + Enter|Run ▶URL Link:Code:mermaidCtrl + Enter|Run ▶Callback:Code:mermaidCtrl + Enter|Run ▶html<script> const callbackFunction = function () { alert('A callback was triggered'); }; </script>Code:mermaidCtrl + Enter|Run ▶Success The tooltip functionality and the ability to link to urls are available from version 0.5.2.Beginner's tip—a full example using interactive links in an HTML page:html<body> <pre class=\"mermaid\"> classDiagram Animal <|-- Duck Animal <|-- Fish Animal <|-- Zebra Animal : +int age Animal : +String gender Animal: +isMammal() Animal: +mate() class Duck{ +String beakColor +swim() +quack() } class Fish{ -int sizeInFeet -canEat() } class Zebra{ +bool is_wild +run() } callback Duck \"callback\" \"Tooltip\" link Zebra \"https://www.github.com\" \"This is a link\" </pre> <script> const callback = function () { alert('A callback was triggered'); }; const config = { startOnLoad: true, securityLevel: 'loose', }; mermaid.initialize(config); </script> </body>Styling ​Styling a node ​It is possible to apply specific styles such as a thicker border or a different background color to an individual node using the style keyword.Note that notes and namespaces cannot be styled individually but do support themes.Code:mermaidCtrl + Enter|Run ▶Classes ​More convenient than defining the style every time is to define a class of styles and attach this class to the nodes that should have a different look.A class definition looks like the example below:classDef className fill:#f9f,stroke:#333,stroke-width:4px;Also, it is possible to define style to multiple classes in one statement:classDef firstClassName,secondClassName font-size:12pt;Attachment of a class to a node is done as per below:cssClass \"nodeId1\" className;It is also possible to attach a class to a list of nodes in one statement:cssClass \"nodeId1,nodeId2\" className;A shorter form of adding a class is to attach the classname to the node using the ::: operator:Code:mermaidCtrl + Enter|Run ▶Or:Code:mermaidCtrl + Enter|Run ▶Default class ​If a class is named default it will be applied to all nodes. Specific styles and classes should be defined afterwards to override the applied default styling.classDef default fill:#f9f,stroke:#333,stroke-width:4px;Code:mermaidCtrl + Enter|Run ▶CSS Classes ​It is also possible to predefine classes in CSS styles that can be applied from the graph definition as in the example below:Example stylehtml<style> .styleClass > * > g { fill: #ff0000; stroke: #ffff00; stroke-width: 4px; } </style>Example definitionCode:mermaidCtrl + Enter|Run ▶cssClasses cannot be added using this shorthand method at the same time as a relation statement.Configuration ​Members Box ​It is possible to hide the empty members box of a class node.This is done by changing the hideEmptyMembersBox value of the class diagram configuration. For more information on how to edit the Mermaid configuration see the configuration page.Code:mermaidCtrl + Enter|Run ▶",
+      "code": ""
+    },
+    {
+      "description": "Class diagrams ​\"In software engineering, a class diagram in the Unified Modeling Language (UML) is a type of static structure diagram that describes the structure of a system by showing the system's classes, their attributes, operations (or methods), and the relationships among objects.\"-WikipediaThe class diagram is the main building block of object-oriented modeling. It is used for general conceptual modeling of the structure of the application, and for detailed modeling to translate the models into programming code. Class diagrams can also be used for data modeling. The classes in a class diagram represent both the main elements, interactions in the application, and the classes to be programmed.Mermaid can render class diagrams.Code:mermaidCtrl + Enter|Run ▶Syntax ​Class ​UML provides mechanisms to represent class members, such as attributes and methods, and additional information about them. A single instance of a class in the diagram contains three compartments:The top compartment contains the name of the class. It is printed in bold and centered, and the first letter is capitalized. It may also contain optional annotation text describing the nature of the class.The middle compartment contains the attributes of the class. They are left-aligned and the first letter is lowercase.The bottom compartment contains the operations the class can execute. They are also left-aligned and the first letter is lowercase.Code:mermaidCtrl + Enter|Run ▶Define a class ​There are two ways to define a class:Explicitly using keyword class like class Animal which would define the Animal class.Via a relationship which defines two classes at a time along with their relationship. For instance, Vehicle <|-- Car.Code:mermaidCtrl + Enter|Run ▶Naming convention: a class name should be composed only of alphanumeric characters (including unicode), underscores, and dashes (-).Class labels ​In case you need to provide a label for a class, you can use the following syntax:Code:mermaidCtrl + Enter|Run ▶You can also use backticks to escape special characters in the label:Code:mermaidCtrl + Enter|Run ▶Defining Members of a class ​UML provides mechanisms to represent class members such as attributes and methods, as well as additional information about them.Mermaid distinguishes between attributes and functions/methods based on if the parenthesis () are present or not. The ones with () are treated as functions/methods, and all others as attributes.There are two ways to define the members of a class, and regardless of whichever syntax is used to define the members, the output will still be same. The two different ways are :Associate a member of a class using : (colon) followed by member name, useful to define one member at a time. For example:Code:mermaidCtrl + Enter|Run ▶Associate members of a class using {} brackets, where members are grouped within curly brackets. Suitable for defining multiple members at once. For example:Code:mermaidCtrl + Enter|Run ▶Return Type ​Optionally you can end a method/function definition with the data type that will be returned (note: there must be a space between the final ) and the return type). An example:Code:mermaidCtrl + Enter|Run ▶Generic Types ​Generics can be represented as part of a class definition, and for class members/return types. In order to denote an item as generic, you enclose that type within ~ (tilde). Nested type declarations such as List<List<int>> are supported, though generics that include a comma are currently not supported. (such as List<List<K, V>>)note when a generic is used within a class definition, the generic type is NOT considered part of the class name. i.e.: for any syntax which required you to reference the class name, you need to drop the type part of the definition. This also means that mermaid does not currently support having two classes with the same name, but different generic types.Code:mermaidCtrl + Enter|Run ▶Visibility ​To describe the visibility (or encapsulation) of an attribute or method/function that is a part of a class (i.e. a class member), optional notation may be placed before that members' name:+ Public- Private# Protected~ Package/Internalnote you can also include additional classifiers to a method definition by adding the following notation to the end of the method, i.e.: after the () or after the return type:* Abstract e.g.: someAbstractMethod()* or someAbstractMethod() int*$ Static e.g.: someStaticMethod()$ or someStaticMethod() String$note you can also include additional classifiers to a field definition by adding the following notation to the very end:$ Static e.g.: String someField$Defining Relationship ​A relationship is a general term covering the specific types of logical connections found on class and object diagrams.[classA][Arrow][ClassB]There are eight different types of relations defined for classes under UML which are currently supported:TypeDescription<|--Inheritance*--Compositiono--Aggregation-->Association--Link (Solid)..>Dependency..|>Realization..Link (Dashed)Code:mermaidCtrl + Enter|Run ▶We can use the labels to describe the nature of the relation between two classes. Also, arrowheads can be used in the opposite direction as well:Code:mermaidCtrl + Enter|Run ▶Labels on Relations ​It is possible to add label text to a relation:[classA][Arrow][ClassB]:LabelTextCode:mermaidCtrl + Enter|Run ▶Two-way relations ​Relations can logically represent an N:M association:Code:mermaidCtrl + Enter|Run ▶Here is the syntax:[Relation Type][Link][Relation Type]Where Relation Type can be one of:TypeDescription<|Inheritance\\*CompositionoAggregation>Association<Association|>RealizationAnd Link can be one of:TypeDescription--Solid..DashedLollipop Interfaces ​Classes can also be given a special relation type that defines a lollipop interface on the class. A lollipop interface is defined using the following syntax:bar ()-- foofoo --() barThe interface (bar) with the lollipop connects to the class (foo).Note: Each interface that is defined is unique and is meant to not be shared between classes / have multiple edges connecting to it.Code:mermaidCtrl + Enter|Run ▶Code:mermaidCtrl + Enter|Run ▶Define Namespace ​A namespace groups classes.Code:mermaidCtrl + Enter|Run ▶Cardinality / Multiplicity on relations ​Multiplicity or cardinality in class diagrams indicates the number of instances of one class that can be linked to an instance of the other class. For example, each company will have one or more employees (not zero), and each employee currently works for zero or one companies.Multiplicity notations are placed near the end of an association.The different cardinality options are :1 Only 10..1 Zero or One1..* One or more* Manyn n (where n>1)0..n zero to n (where n>1)1..n one to n (where n>1)Cardinality can be easily defined by placing the text option within quotes \" before or after a given arrow. For example:[classA] \"cardinality1\" [Arrow] \"cardinality2\" [ClassB]:LabelTextCode:mermaidCtrl + Enter|Run ▶Annotations on classes ​It is possible to annotate classes with markers to provide additional metadata about the class. This can give a clearer indication about its nature. Some common annotations include:<<Interface>> To represent an Interface class<<Abstract>> To represent an abstract class<<Service>> To represent a service class<<Enumeration>> To represent an enumAnnotations are defined within the opening << and closing >>. There are two ways to add an annotation to a class, and either way the output will be same:Tip: In Mermaid class diagrams, annotations like <<interface>> can be attached in two ways:Inline with the class definition (Recommended for consistency):Code:mermaidCtrl + Enter|Run ▶Separate line after the class definition:Code:mermaidCtrl + Enter|Run ▶Both methods are fully supported and produce identical diagrams. However, it is recommended to use the inline style for better readability and consistent formatting across diagrams.In a separate line after a class is defined:Code:mermaidCtrl + Enter|Run ▶In a nested structure along with the class definition:Code:mermaidCtrl + Enter|Run ▶Comments ​Comments can be entered within a class diagram, which will be ignored by the parser. Comments need to be on their own line, and must be prefaced with %% (double percent signs). Any text until the next newline will be treated as a comment, including any class diagram syntax.Code:mermaidCtrl + Enter|Run ▶Setting the direction of the diagram ​With class diagrams you can use the direction statement to set the direction in which the diagram will render:Code:mermaidCtrl + Enter|Run ▶Interaction ​It is possible to bind a click event to a node. The click can lead to either a javascript callback or to a link which will be opened in a new browser tab. Note: This functionality is disabled when using securityLevel='strict' and enabled when using securityLevel='loose'.You would define these actions on a separate line after all classes have been declared.action className \"reference\" \"tooltip\" click className call callback() \"tooltip\" click className href \"url\" \"tooltip\"action is either link or callback, depending on which type of interaction you want to have calledclassName is the id of the node that the action will be associated withreference is either the url link, or the function name for callback.(optional) tooltip is a string to be displayed when hovering over element (note: The styles of the tooltip are set by the class .mermaidTooltip.)note: callback function will be called with the nodeId as parameter.Notes ​It is possible to add notes on the diagram using note \"line1\\nline2\". A note can be added for a specific class using note for <CLASS NAME> \"line1\\nline2\".Examples ​Code:mermaidCtrl + Enter|Run ▶URL Link:Code:mermaidCtrl + Enter|Run ▶Callback:Code:mermaidCtrl + Enter|Run ▶html<script> const callbackFunction = function () { alert('A callback was triggered'); }; </script>Code:mermaidCtrl + Enter|Run ▶Success The tooltip functionality and the ability to link to urls are available from version 0.5.2.Beginner's tip—a full example using interactive links in an HTML page:html<body> <pre class=\"mermaid\"> classDiagram Animal <|-- Duck Animal <|-- Fish Animal <|-- Zebra Animal : +int age Animal : +String gender Animal: +isMammal() Animal: +mate() class Duck{ +String beakColor +swim() +quack() } class Fish{ -int sizeInFeet -canEat() } class Zebra{ +bool is_wild +run() } callback Duck \"callback\" \"Tooltip\" link Zebra \"https://www.github.com\" \"This is a link\" </pre> <script> const callback = function () { alert('A callback was triggered'); }; const config = { startOnLoad: true, securityLevel: 'loose', }; mermaid.initialize(config); </script> </body>Styling ​Styling a node ​It is possible to apply specific styles such as a thicker border or a different background color to an individual node using the style keyword.Note that notes and namespaces cannot be styled individually but do support themes.Code:mermaidCtrl + Enter|Run ▶Classes ​More convenient than defining the style every time is to define a class of styles and attach this class to the nodes that should have a different look.A class definition looks like the example below:classDef className fill:#f9f,stroke:#333,stroke-width:4px;Also, it is possible to define style to multiple classes in one statement:classDef firstClassName,secondClassName font-size:12pt;Attachment of a class to a node is done as per below:cssClass \"nodeId1\" className;It is also possible to attach a class to a list of nodes in one statement:cssClass \"nodeId1,nodeId2\" className;A shorter form of adding a class is to attach the classname to the node using the ::: operator:Code:mermaidCtrl + Enter|Run ▶Or:Code:mermaidCtrl + Enter|Run ▶Default class ​If a class is named default it will be applied to all nodes. Specific styles and classes should be defined afterwards to override the applied default styling.classDef default fill:#f9f,stroke:#333,stroke-width:4px;Code:mermaidCtrl + Enter|Run ▶CSS Classes ​It is also possible to predefine classes in CSS styles that can be applied from the graph definition as in the example below:Example stylehtml<style> .styleClass > * > g { fill: #ff0000; stroke: #ffff00; stroke-width: 4px; } </style>Example definitionCode:mermaidCtrl + Enter|Run ▶cssClasses cannot be added using this shorthand method at the same time as a relation statement.Configuration ​Members Box ​It is possible to hide the empty members box of a class node.This is done by changing the hideEmptyMembersBox value of the class diagram configuration. For more information on how to edit the Mermaid configuration see the configuration page.Code:mermaidCtrl + Enter|Run ▶",
+      "code": ""
+    },
+    {
+      "description": "Optionally you can end a method/function definition with the data type that will be returned (note: there must be a space between the final ) and the return type). An example:",
+      "code": ")"
+    },
+    {
+      "description": "Cardinality can be easily defined by placing the text option within quotes \" before or after a given arrow. For example:",
+      "code": "\""
+    }
+  ],
+  "links": [
+    "https://mermaid.js.org/syntax/classDiagram.html",
+    "https://mermaid.js.org/intro/syntax-reference.html",
+    "https://mermaid.js.org/syntax/flowchart.html",
+    "https://mermaid.js.org/syntax/sequenceDiagram.html",
+    "https://mermaid.js.org/syntax/stateDiagram.html",
+    "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
+    "https://mermaid.js.org/syntax/userJourney.html",
+    "https://mermaid.js.org/syntax/gantt.html",
+    "https://mermaid.js.org/syntax/pie.html",
+    "https://mermaid.js.org/syntax/quadrantChart.html",
+    "https://mermaid.js.org/syntax/requirementDiagram.html",
+    "https://mermaid.js.org/syntax/gitgraph.html",
+    "https://mermaid.js.org/syntax/c4.html",
+    "https://mermaid.js.org/syntax/mindmap.html",
+    "https://mermaid.js.org/syntax/timeline.html",
+    "https://mermaid.js.org/syntax/zenuml.html",
+    "https://mermaid.js.org/syntax/sankey.html",
+    "https://mermaid.js.org/syntax/xyChart.html",
+    "https://mermaid.js.org/syntax/block.html",
+    "https://mermaid.js.org/syntax/packet.html",
+    "https://mermaid.js.org/syntax/kanban.html",
+    "https://mermaid.js.org/syntax/architecture.html",
+    "https://mermaid.js.org/syntax/radar.html",
+    "https://mermaid.js.org/syntax/treemap.html",
+    "https://mermaid.js.org/syntax/examples.html"
+  ]
+}
