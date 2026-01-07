@@ -15,7 +15,7 @@ description: Automatically generate Claude skills from documentation websites, G
 
 **Trigger keywords:** create skill, generate skill, make skill, build skill, scrape docs, scrape website, scrape repository, convert docs, extract knowledge, documentation skill, API skill, framework skill, library skill.
 
-This skill handles the complete workflow: scraping, enhancement, packaging, and installation to ~/.iflow/skills/.
+This skill handles the complete workflow: scraping, enhancement, packaging, and installation to project root's .iflow/skills/ (or global ~/.iflow/skills/ with --global flag).
 ---
 
 # Skill Seekers Makeup
@@ -32,6 +32,10 @@ Use this skill when:
 - User wants to update an existing skill with new content
 
 ## Quick Start
+
+### Installation Location
+
+By default, generated skills are installed to the project root's `.iflow/skills/` directory. To install skills to the global `~/.iflow/skills/` directory, use the `--global` flag.
 
 ### Basic Usage
 
@@ -105,7 +109,8 @@ python scripts/generate_skill.py \
 - `--output-dir <path>`: Output directory for generated skill (default: output/)
 - `--skip-enhance`: Skip AI enhancement step (not recommended)
 - `--skip-package`: Skip packaging step (keeps raw output)
-- `--skip-install`: Skip installation to ~/.iflow/skills/
+- `--skip-install`: Skip installation to .iflow/skills/
+- `--global`: Install skill to global ~/.iflow/skills/ directory (default: install to project root's .iflow/skills/)
 - `--verbose`: Enable verbose logging
 - `--smart-scrape`: Use smart path-aware crawler (limits to same path level and max 3 hops)
 
@@ -164,7 +169,8 @@ For each content source:
 
 ### Phase 4: Install Skill
 
-- Installs to `~/.iflow/skills/<skill-name>/`
+- Installs to project root's `.iflow/skills/<skill-name>/` by default
+- Installs to global `~/.iflow/skills/<skill-name>/` when `--global` flag is used
 - Preserves existing skill content when updating
 - Maintains proper directory structure
 - Ready for immediate use
@@ -223,6 +229,16 @@ python scripts/generate_skill.py \
   --update \
   --urls https://react.dev,https://react-redux.js.org \
   --repos facebook/react
+```
+
+### Example 6: Install Skill to Global Directory
+
+```bash
+python scripts/generate_skill.py \
+  --name react \
+  --description "React framework for building user interfaces" \
+  --urls https://react.dev \
+  --global
 ```
 
 ## Advanced Usage
@@ -357,6 +373,18 @@ python scripts/generate_skill.py --name my-skill --urls https://docs.com --skip-
 
 Generated skills follow this structure:
 
+**Default (project root):**
+```
+<project-root>/.iflow/skills/<skill-name>/
+├── SKILL.md              # Main skill file with metadata and instructions
+├── api/                  # API documentation (if applicable)
+├── guides/               # User guides and tutorials
+├── examples/             # Code examples
+├── reference/            # Reference documentation
+└── assets/               # Images, diagrams, etc.
+```
+
+**Global (with --global flag):**
 ```
 ~/.iflow/skills/<skill-name>/
 ├── SKILL.md              # Main skill file with metadata and instructions

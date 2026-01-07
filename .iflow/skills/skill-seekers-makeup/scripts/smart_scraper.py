@@ -105,6 +105,17 @@ class SmartScraper:
                 if category_path != '/':
                     include_patterns.append(category_path)
                     include_patterns.append(category_path + '/')
+
+            # Auto-include common documentation directories for comprehensive coverage
+            # This ensures we capture intro, config, syntax, docs, guide, etc.
+            common_doc_dirs = ['intro', 'config', 'syntax', 'docs', 'doc', 'documentation',
+                             'guide', 'guides', 'reference', 'api', 'tutorial', 'tutorials',
+                             'getting-started', 'getting_started', 'examples', 'ecosystem']
+
+            # Include all common documentation directories
+            for doc_dir in common_doc_dirs:
+                include_patterns.append(f'/{doc_dir}')
+                include_patterns.append(f'/{doc_dir}/')
         else:
             # Root path - include everything
             include_patterns.append("/")
@@ -157,7 +168,7 @@ class SmartScraper:
         print(f"   Skill name: {self.skill_name}")
         print(f"   Description: {description}")
         print(f"   Include patterns: {include_patterns}")
-        print(f"   This will capture sibling pages in the same directory")
+        print(f"   This will capture sibling pages and common documentation directories")
         return config_file
 
     def check_skill_seekers_installed(self) -> bool:

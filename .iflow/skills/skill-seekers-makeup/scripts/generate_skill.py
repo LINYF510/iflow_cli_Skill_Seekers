@@ -45,6 +45,7 @@ class SkillGenerator:
         skip_enhance: bool = False,
         skip_package: bool = False,
         skip_install: bool = False,
+        global_mode: bool = False,
         verbose: bool = False,
         smart_scrape: bool = False
     ):
@@ -60,13 +61,31 @@ class SkillGenerator:
         self.skip_enhance = skip_enhance
         self.skip_package = skip_package
         self.skip_install = skip_install
+        self.global_mode = global_mode
         self.verbose = verbose
         self.smart_scrape = smart_scrape
 
         # Paths
         self.skill_output_dir = Path(output_dir) / name
-        self.install_dir = Path.home() / ".iflow" / "skills" / name
         self.temp_config_dir = Path(output_dir) / f"{name}_temp"
+
+        # Determine installation directory
+        # Default: install to project root's .iflow/skills directory
+        # Global: install to ~/.iflow/skills/ (when --global flag is used)
+        if global_mode:
+            self.install_dir = Path.home() / ".iflow" / "skills" / name
+        else:
+            # Find project root (directory with .git or .iflow folder)
+            current_dir = Path.cwd()
+            project_root = current_dir
+
+            # Search upwards for .git or .iflow directory
+            for parent in [current_dir] + list(current_dir.parents):
+                if (parent / ".git").exists() or (parent / ".iflow").exists():
+                    project_root = parent
+                    break
+
+            self.install_dir = project_root / ".iflow" / "skills" / name
 
     def log(self, message: str, level: str = "INFO") -> None:
         """Log message to console"""
@@ -308,7 +327,7 @@ class SkillGenerator:
         return self.run_command(cmd)
 
     def fix_skill_md(self) -> bool:
-        """Fix SKILL.md frontmatter with correct name and description"""
+        """Fix SKILL.md frontmatter with correct name and description, and enhance trigger keywords"""
         skill_md_path = self.skill_output_dir / "SKILL.md"
 
         if not skill_md_path.exists():
@@ -324,6 +343,8 @@ class SkillGenerator:
             new_lines = []
             in_frontmatter = False
             frontmatter_replaced = False
+            when_to_use_section_found = False
+            syntax_warning_added = False
 
             for i, line in enumerate(lines):
                 if line.strip() == '---':
@@ -341,7 +362,63 @@ class SkillGenerator:
                 elif in_frontmatter:
                     # Skip existing frontmatter lines
                     continue
-                else:
+                elif '## When to Use This Skill' in line:
+                    # Found the "When to Use This Skill" section
+                    when_to_use_section_found = True
+                    new_lines.append(line)
+                    # Add enhanced trigger keywords and scenarios
+                    new_lines.append('')
+                    new_lines.append(f'This skill should be triggered when:')
+                    new_lines.append(f'- User mentions "{self.name}" or "{self.name.replace("-", " ")}"')
+                    new_lines.append(f'- User asks about {self.name} syntax, features, or examples')
+                    new_lines.append(f'- User wants to create or modify {self.name} diagrams')
+                    new_lines.append(f'- User needs help with {self.name} code or diagrams')
+                    new_lines.append(f'- User mentions keywords related to {self.name}: {self._generate_trigger_keywords()}')
+                    new_lines.append(f'- User asks about diagram types that {self.name} supports')
+                    new_lines.append(f'- User needs to debug or fix {self.name} diagrams')
+                    new_lines.append('')
+                elif '## Quick Reference' in line and not syntax_warning_added:
+                    # Add syntax warning before Quick Reference
+                    syntax_warning_added = True
+                    new_lines.append(line)
+                    new_lines.append('')
+                    new_lines.append('### ⚠️ Important Syntax Notes')
+                    new_lines.append('')
+                    new_lines.append('**Common Syntax Errors to Avoid:**')
+                    new_lines.append('')
+                    new_lines.append('1. **Never use `style` statements in mindmap** - Use `:::className` instead')
+                    new_lines.append('   - ❌ Wrong: `style Node fill:#fff`')
+                    new_lines.append('   - ✅ Right: `Node:::myClass`')
+                    new_lines.append('')
+                    new_lines.append('2. **Use `classDef` to define styles**')
+                    new_lines.append('   ```mermaid')
+                    new_lines.append('   mindmap')
+                    new_lines.append('     Root:::rootStyle')
+                    new_lines.append('       Child')
+                    new_lines.append('')
+                    new_lines.append('   classDef rootStyle fill:#3b82f6,stroke:#1e40af')
+                    new_lines.append('   ```')
+                    new_lines.append('')
+                    new_lines.append('3. **Quote node names with spaces**')
+                    new_lines.append('   - ❌ Wrong: `My Node`')
+                    new_lines.append('   - ✅ Right: `"My Node"`')
+                    new_lines.append('')
+                    new_lines.append('4. **Use triple colons for classes**')
+                    new_lines.append('   - ❌ Wrong: `class Node myClass`')
+                    new_lines.append('   - ✅ Right: `Node:::myClass`')
+                    new_lines.append('')
+                    new_lines.append('5. **Always use proper indentation**')
+                    new_lines.append('   - Use consistent indentation (2 or 4 spaces)')
+                    new_lines.append('   - Child nodes must be indented more than parent nodes')
+                    new_lines.append('')
+                    # Skip the next line (which is "### Common Patterns")
+                    continue
+                elif when_to_use_section_found and line.strip().startswith('##'):
+                    # End of "When to Use This Skill" section
+                    when_to_use_section_found = False
+                    new_lines.append(line)
+                elif not when_to_use_section_found:
+                    # Keep other lines as is
                     new_lines.append(line)
 
             # If no frontmatter was found, add it at the beginning
@@ -353,12 +430,40 @@ class SkillGenerator:
 
             # Write fixed content
             skill_md_path.write_text('\n'.join(new_lines), encoding='utf-8')
-            self.log(f"Fixed SKILL.md frontmatter: name={self.name}", "SUCCESS")
+            self.log(f"Fixed SKILL.md frontmatter and enhanced trigger keywords: name={self.name}", "SUCCESS")
             return True
 
         except Exception as e:
             self.log(f"Failed to fix SKILL.md: {e}", "ERROR")
             return False
+
+    def _generate_trigger_keywords(self) -> str:
+        """Generate trigger keywords based on skill name and description"""
+        keywords = []
+
+        # Extract keywords from skill name
+        name_parts = self.name.replace('-', ' ').split()
+        keywords.extend(name_parts)
+
+        # Extract keywords from description
+        desc_lower = self.description.lower()
+        if 'flowchart' in desc_lower:
+            keywords.append('flowchart')
+        if 'sequence' in desc_lower:
+            keywords.append('sequence diagram')
+        if 'gantt' in desc_lower:
+            keywords.append('gantt chart')
+        if 'class' in desc_lower:
+            keywords.append('class diagram')
+        if 'state' in desc_lower:
+            keywords.append('state diagram')
+        if 'diagram' in desc_lower:
+            keywords.append('diagram')
+
+        # Remove duplicates and limit to 5 keywords
+        keywords = list(dict.fromkeys(keywords))[:5]
+
+        return ', '.join(keywords)
 
     def package_skill(self) -> bool:
         """Package skill into .skill file"""
@@ -626,7 +731,13 @@ Examples:
     parser.add_argument(
         "--skip-install",
         action="store_true",
-        help="Skip installation to ~/.iflow/skills/"
+        help="Skip installation to .iflow/skills/"
+    )
+    parser.add_argument(
+        "--global",
+        dest="global_mode",
+        action="store_true",
+        help="Install skill to global ~/.iflow/skills/ directory (default: install to project root's .iflow/skills/)"
     )
     parser.add_argument(
         "--verbose",
@@ -665,6 +776,7 @@ def main() -> int:
         skip_enhance=args.skip_enhance,
         skip_package=args.skip_package,
         skip_install=args.skip_install,
+        global_mode=args.global_mode,
         verbose=args.verbose,
         smart_scrape=args.smart_scrape
     )
